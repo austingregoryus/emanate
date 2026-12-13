@@ -1,0 +1,883 @@
+{
+ "about": "Emanate's own catalogue of fictional readers. Each one is an ordinary hobby or interest with a dozen public, advertising-supported sites. A site that stops working is dropped by the site check, never worked around.",
+ "personas": [
+  {
+   "id": "sourdough-baker",
+   "name": "Sourdough Baker",
+   "blurb": "Keeps a starter on the counter and reads about bread most evenings.",
+   "defaultOn": true,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.kingarthurbaking.com/blog",
+    "https://www.theperfectloaf.com/",
+    "https://breadtopia.com/",
+    "https://www.allrecipes.com/recipes/bread/",
+    "https://www.bbcgoodfood.com/recipes/collection/bread-recipes",
+    "https://www.chainbaker.com/",
+    "https://www.wildyeastblog.com/",
+    "https://www.bakingamoment.com/",
+    "https://www.foodnetwork.com/recipes/photos/bread-recipes",
+    "https://www.thefreshloaf.com/",
+    "https://www.virtuousbread.com/"
+   ],
+   "searches": [
+    "sourdough starter feeding schedule",
+    "best flour for sourdough bread",
+    "dutch oven bread baking temperature",
+    "how to tell when sourdough is ready to bake"
+   ]
+  },
+  {
+   "id": "backyard-gardener",
+   "name": "Backyard Gardener",
+   "blurb": "Plans a vegetable patch every spring and reads up on soil, seeds and pests.",
+   "defaultOn": true,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.gardeners.com/",
+    "https://www.almanac.com/gardening",
+    "https://www.finegardening.com/",
+    "https://www.burpee.com/",
+    "https://www.johnnyseeds.com/",
+    "https://www.gardendesign.com/",
+    "https://www.thespruce.com/gardening-4127792",
+    "https://www.bhg.com/gardening/",
+    "https://www.hgtv.com/outdoors/landscaping-and-hardscaping",
+    "https://www.rhs.org.uk/advice",
+    "https://www.growveg.com/",
+    "https://www.gardeningknowhow.com/",
+    "https://www.seedsavers.org/",
+    "https://www.territorialseed.com/"
+   ],
+   "searches": [
+    "when to plant tomatoes",
+    "raised bed soil mix recipe",
+    "how to get rid of aphids naturally",
+    "companion planting chart vegetables"
+   ]
+  },
+  {
+   "id": "road-cyclist",
+   "name": "Road Cyclist",
+   "blurb": "Rides on weekends and follows bike reviews and race news.",
+   "defaultOn": true,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.cyclingnews.com/",
+    "https://www.bicycling.com/",
+    "https://www.bikeradar.com/",
+    "https://road.cc/",
+    "https://www.cyclist.co.uk/",
+    "https://www.jensonusa.com/",
+    "https://www.competitivecyclist.com/",
+    "https://www.performancebike.com/",
+    "https://www.bikerumor.com/",
+    "https://www.cyclingweekly.com/",
+    "https://www.trainingpeaks.com/"
+   ],
+   "searches": [
+    "best endurance road bike under 3000",
+    "clipless pedals for beginners",
+    "cycling training zones explained",
+    "how to fix a flat tire on a road bike"
+   ]
+  },
+  {
+   "id": "home-coffee",
+   "name": "Home Coffee Enthusiast",
+   "blurb": "Grinds fresh beans every morning and reads about espresso gear and brewing.",
+   "defaultOn": true,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.perfectdailygrind.com/",
+    "https://coffeegeek.com/",
+    "https://prima-coffee.com/",
+    "https://clivecoffee.com/blogs",
+    "https://www.sweetmarias.com/",
+    "https://www.roastycoffee.com/",
+    "https://www.wholelattelove.com/",
+    "https://www.seattlecoffeegear.com/",
+    "https://coffeechronicler.com/",
+    "https://craftcoffeeguru.com/",
+    "https://www.coffeecrossroads.com/"
+   ],
+   "searches": [
+    "best espresso grinder under 500",
+    "how to dial in espresso",
+    "moka pot vs espresso machine",
+    "coffee roast levels explained"
+   ]
+  },
+  {
+   "id": "houseplant-parent",
+   "name": "Houseplant Parent",
+   "blurb": "Fills every windowsill with pots and looks up care advice for each one.",
+   "defaultOn": true,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.thesill.com/",
+    "https://www.thespruce.com/houseplants-4127707",
+    "https://www.gardeningknowhow.com/houseplants/",
+    "https://www.bhg.com/gardening/houseplants/",
+    "https://www.costafarms.com/",
+    "https://www.gardendesign.com/houseplants/",
+    "https://www.planetnatural.com/",
+    "https://www.epicgardening.com/houseplants/",
+    "https://www.patchplants.com/",
+    "https://www.greeneryunlimited.co/"
+   ],
+   "searches": [
+    "why are my monstera leaves turning yellow",
+    "how often to water a fiddle leaf fig",
+    "best low light indoor plants",
+    "rooting pothos cuttings"
+   ]
+  },
+  {
+   "id": "budget-traveler",
+   "name": "Budget Traveler",
+   "blurb": "Researches the next cheap city break and reads travel blogs at lunch.",
+   "defaultOn": true,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.nomadicmatt.com/",
+    "https://www.budgettravel.com/",
+    "https://www.fodors.com/",
+    "https://www.frommers.com/",
+    "https://www.ricksteves.com/",
+    "https://theblondeabroad.com/",
+    "https://www.earthtrekkers.com/",
+    "https://www.adventurouskate.com/",
+    "https://www.hostelworld.com/",
+    "https://www.intrepidtravel.com/"
+   ],
+   "searches": [
+    "cheapest cities to visit in europe",
+    "how to find cheap flights",
+    "is travel insurance worth it",
+    "carry on packing list one week"
+   ]
+  },
+  {
+   "id": "pc-builder",
+   "name": "PC Builder",
+   "blurb": "Compares graphics cards and processors before every upgrade.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.tomshardware.com/",
+    "https://www.pcgamer.com/",
+    "https://www.pcworld.com/",
+    "https://www.gamersnexus.net/",
+    "https://www.techpowerup.com/",
+    "https://www.logicalincrements.com/",
+    "https://www.notebookcheck.net/",
+    "https://www.digitaltrends.com/computing/",
+    "https://www.microcenter.com/",
+    "https://www.newegg.com/",
+    "https://www.corsair.com/"
+   ],
+   "searches": [
+    "best budget graphics card",
+    "ryzen vs intel for gaming",
+    "how much ram do i need for gaming",
+    "gaming pc build under 1000"
+   ]
+  },
+  {
+   "id": "amateur-astronomer",
+   "name": "Amateur Astronomer",
+   "blurb": "Takes a telescope out on clear nights and reads about what is visible.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://skyandtelescope.org/",
+    "https://www.astronomy.com/",
+    "https://earthsky.org/",
+    "https://www.space.com/",
+    "https://skyandtelescope.org/observing/",
+    "https://www.celestron.com/",
+    "https://astrobackyard.com/",
+    "https://www.cloudynights.com/",
+    "https://www.bhphotovideo.com/c/buy/Telescopes/ci/1794",
+    "https://agenaastro.com/",
+    "https://www.highpointscientific.com/",
+    "https://www.astronomy.com/observing/"
+   ],
+   "searches": [
+    "best beginner telescope under 300",
+    "what can i see with a 130mm telescope",
+    "planets visible tonight",
+    "how to collimate a newtonian"
+   ]
+  },
+  {
+   "id": "fly-fisher",
+   "name": "Fly Fisher",
+   "blurb": "Ties flies in winter and reads river reports and rod reviews.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.orvis.com/fly-fishing",
+    "https://www.flyfisherman.com/",
+    "https://www.theflyfishingforum.com/",
+    "https://www.hatchmag.com/",
+    "https://www.midcurrent.com/",
+    "https://www.fieldandstream.com/fly-fishing",
+    "https://www.basspro.com/",
+    "https://www.cabelas.com/",
+    "https://www.flydreamers.com/",
+    "https://www.tu.org/"
+   ],
+   "searches": [
+    "best fly rod for beginners",
+    "how to tie a woolly bugger",
+    "fly line weight explained",
+    "where to fly fish near me"
+   ]
+  },
+  {
+   "id": "home-improver",
+   "name": "Weekend Home Improver",
+   "blurb": "Always has a half-finished project and reads how-to guides for the next one.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.familyhandyman.com/",
+    "https://www.thisoldhouse.com/",
+    "https://www.bobvila.com/",
+    "https://www.instructables.com/",
+    "https://www.homedepot.com/",
+    "https://www.lowes.com/",
+    "https://www.hgtv.com/design/remodel",
+    "https://www.popularmechanics.com/home/",
+    "https://www.rockler.com/",
+    "https://www.harborfreight.com/"
+   ],
+   "searches": [
+    "how to install a dimmer switch",
+    "drywall hole repair kit",
+    "best cordless drill for home use",
+    "painting a room tips for beginners"
+   ]
+  },
+  {
+   "id": "woodworker",
+   "name": "Home Woodworker",
+   "blurb": "Builds shelves, cutting boards, and small furniture in a garage shop.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.finewoodworking.com/",
+    "https://www.woodmagazine.com/",
+    "https://www.popularwoodworking.com/",
+    "https://www.woodcraft.com/",
+    "https://www.highlandwoodworking.com/",
+    "https://www.leevalley.com/en-us/shop/tools",
+    "https://www.woodsmith.com/",
+    "https://www.woodworkersjournal.com/",
+    "https://www.thewoodwhisperer.com/",
+    "https://www.lumberjocks.com/",
+    "https://www.stumpynubs.com/",
+    "https://www.woodworkingnetwork.com/"
+   ],
+   "searches": [
+    "best wood glue for cutting boards",
+    "how to flatten a workbench top",
+    "dovetail joint beginner guide",
+    "dust collection setup for small garage shop"
+   ]
+  },
+  {
+   "id": "trail-runner",
+   "name": "Trail Runner",
+   "blurb": "Runs hilly paths before work and reads about shoes and training plans.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.trailrunnermag.com/",
+    "https://www.runnersworld.com/",
+    "https://www.runnersworld.com/trail-running/",
+    "https://www.irunfar.com/",
+    "https://ultrarunning.com/",
+    "https://www.active.com/",
+    "https://www.gearjunkie.com/running",
+    "https://www.switchbacktravel.com/best-trail-running-shoes",
+    "https://www.believeintherun.com/",
+    "https://www.roadtrailrun.com/",
+    "https://www.marathonhandbook.com/",
+    "https://www.trailrunnermag.com/training/"
+   ],
+   "searches": [
+    "best trail running shoes for beginners",
+    "how to train for a 50k",
+    "hydration vest for trail running",
+    "are trail running poles worth it"
+   ]
+  },
+  {
+   "id": "new-puppy-owner",
+   "name": "New Puppy Owner",
+   "blurb": "Is house-training a puppy and reads about training and food.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.akc.org/",
+    "https://www.akc.org/expert-advice/training/",
+    "https://www.petfinder.com/dog-breeds",
+    "https://www.dogster.com/",
+    "https://www.whole-dog-journal.com/",
+    "https://www.hillspet.com/dog-care",
+    "https://www.petsmart.com/",
+    "https://www.zoetispetcare.com/",
+    "https://www.aspca.org/pet-care/dog-care",
+    "https://www.dogtime.com/",
+    "https://www.dogfoodadvisor.com/",
+    "https://www.petful.com/",
+    "https://www.pdsa.org.uk/"
+   ],
+   "searches": [
+    "how to potty train a puppy",
+    "best puppy food for large breeds",
+    "when can puppies go outside",
+    "crate training a puppy the first week"
+   ]
+  },
+  {
+   "id": "camper",
+   "name": "Car Camper",
+   "blurb": "Books campsites for the summer and reads gear reviews around the fire.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.rei.com/blog/camp",
+    "https://www.campingworld.com/",
+    "https://sectionhiker.com/",
+    "https://www.gearjunkie.com/camping",
+    "https://www.backpacker.com/",
+    "https://www.coleman.com/",
+    "https://www.outdoorproject.com/",
+    "https://www.hipcamp.com/",
+    "https://www.thedyrt.com/",
+    "https://www.outdoorgearlab.com/",
+    "https://www.bigagnes.com/"
+   ],
+   "searches": [
+    "best 4 person tent for car camping",
+    "how to plan a camping trip for beginners",
+    "camping checklist for a weekend",
+    "camp stove vs campfire"
+   ]
+  },
+  {
+   "id": "frugal-living",
+   "name": "Frugal Living Reader",
+   "blurb": "Clips coupons, meal-plans around sales and reads saving tips.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.frugalwoods.com/",
+    "https://www.mrmoneymustache.com/",
+    "https://www.coupons.com/",
+    "https://www.retailmenot.com/",
+    "https://www.thekrazycouponlady.com/",
+    "https://www.moneyunder30.com/",
+    "https://www.budgetsaresexy.com/",
+    "https://www.nerdwallet.com/",
+    "https://www.moneypantry.com/",
+    "https://www.wellkeptwallet.com/",
+    "https://www.moneycrashers.com/"
+   ],
+   "searches": [
+    "50 30 20 budget rule",
+    "how to save money on groceries",
+    "cheap meal prep ideas",
+    "is a costco membership worth it"
+   ]
+  },
+  {
+   "id": "language-learner",
+   "name": "Spanish Learner",
+   "blurb": "Practices Spanish on the commute and reads grammar explainers in the evening.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.spanishdict.com/",
+    "https://www.fluentu.com/blog/spanish/",
+    "https://www.fluentin3months.com/",
+    "https://www.spanishpod101.com/",
+    "https://www.baselang.com/blog/",
+    "https://www.fluentlanguage.co.uk/blog",
+    "https://www.italki.com/",
+    "https://www.lingq.com/",
+    "https://www.notesinspanish.com/",
+    "https://www.spanish.academy/",
+    "https://www.tellmeinspanish.com/",
+    "https://www.realfastspanish.com/",
+    "https://www.happyhourspanish.com/",
+    "https://www.spanishobsessed.com/"
+   ],
+   "searches": [
+    "how long does it take to learn spanish",
+    "ser vs estar explained",
+    "best podcasts to learn spanish",
+    "spanish subjunctive made easy"
+   ]
+  },
+  {
+   "id": "home-cinema",
+   "name": "Home Cinema Fan",
+   "blurb": "Compares televisions, soundbars and speakers for the living room.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.whathifi.com/",
+    "https://www.avforums.com/",
+    "https://www.crutchfield.com/",
+    "https://www.audioholics.com/",
+    "https://www.cnet.com/tech/home-entertainment/",
+    "https://www.digitaltrends.com/home-theater/",
+    "https://www.rtings.com/",
+    "https://www.avsforum.com/",
+    "https://www.projectorcentral.com/",
+    "https://www.ecoustics.com/"
+   ],
+   "searches": [
+    "best soundbar for dialogue clarity",
+    "oled vs qled",
+    "what size tv for 10 feet",
+    "bookshelf speakers under 300"
+   ]
+  },
+  {
+   "id": "board-gamer",
+   "name": "Board Gamer",
+   "blurb": "Hosts a games night every week and reads reviews of the newest titles.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.chess.com/",
+    "https://www.chess.com/news",
+    "https://lichess.org/",
+    "https://en.wikipedia.org/wiki/Board_game",
+    "https://www.chessbase.com/",
+    "https://www.chessable.com/",
+    "https://www.dicebreaker.com/",
+    "https://www.shutupandsitdown.com/",
+    "https://www.belloflostsouls.net/",
+    "https://boardgamearena.com/"
+   ],
+   "searches": [
+    "best board games for 2 players",
+    "how to improve at chess tactics",
+    "chess openings for beginners",
+    "is the catan expansion worth it"
+   ]
+  },
+  {
+   "id": "hobby-photographer",
+   "name": "Hobby Photographer",
+   "blurb": "Carries a mirrorless camera on walks and reads lens reviews.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.dpreview.com/",
+    "https://www.petapixel.com/",
+    "https://www.fstoppers.com/",
+    "https://www.photographyblog.com/",
+    "https://www.kenrockwell.com/",
+    "https://www.bhphotovideo.com/c/buy/Cameras/ci/1886",
+    "https://www.lensrentals.com/blog/",
+    "https://www.thephoblographer.com/",
+    "https://www.digitalcameraworld.com/",
+    "https://www.cameralabs.com/",
+    "https://www.the-digital-picture.com/"
+   ],
+   "searches": [
+    "best mirrorless camera under 1000",
+    "50mm vs 35mm for portraits",
+    "how to shoot in manual mode",
+    "lightroom vs capture one"
+   ]
+  },
+  {
+   "id": "knitter",
+   "name": "Knitter",
+   "blurb": "Always has a sweater on the needles and reads patterns and yarn guides.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.ravelry.com/",
+    "https://www.knitpicks.com/",
+    "https://www.purlsoho.com/",
+    "https://www.lovecrafts.com/",
+    "https://www.vogueknitting.com/",
+    "https://www.interweave.com/knitting/",
+    "https://www.yarnsub.com/",
+    "https://www.berroco.com/",
+    "https://www.lionbrand.com/",
+    "https://www.cascadeyarns.com/",
+    "https://www.knittinghelp.com/",
+    "https://www.yarnspirations.com/"
+   ],
+   "searches": [
+    "how to knit a sweater for beginners",
+    "best wool yarn for sweaters",
+    "magic loop knitting tutorial",
+    "how to block knitted lace"
+   ]
+  },
+  {
+   "id": "skier",
+   "name": "Skier",
+   "blurb": "Books a trip every January and reads snow reports and ski reviews.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.skimag.com/",
+    "https://www.onthesnow.com/",
+    "https://www.tetongravity.com/",
+    "https://snowbrains.com/",
+    "https://www.skis.com/",
+    "https://www.levelninesports.com/",
+    "https://www.skicentral.com/",
+    "https://www.jans.com/",
+    "https://www.freeskier.com/",
+    "https://www.evo.com/",
+    "https://www.zrankings.com/",
+    "https://www.peterglenn.com/",
+    "https://skiracing.com/"
+   ],
+   "searches": [
+    "best all mountain skis",
+    "how to choose ski length",
+    "ski boot fit guide",
+    "how to dress for skiing on cold days"
+   ]
+  },
+  {
+   "id": "ev-curious",
+   "name": "EV Shopper",
+   "blurb": "Is thinking about an electric car and reads about range and charging.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://insideevs.com/",
+    "https://electrek.co/",
+    "https://cleantechnica.com/",
+    "https://www.greencarreports.com/",
+    "https://www.pluginamerica.org/",
+    "https://www.chargepoint.com/",
+    "https://www.tesla.com/",
+    "https://www.fueleconomy.gov/feg/evtech.shtml",
+    "https://www.electrive.com/",
+    "https://www.evgo.com/",
+    "https://afdc.energy.gov/"
+   ],
+   "searches": [
+    "best electric suv",
+    "home ev charger installation cost",
+    "ev range in winter",
+    "used ev buying guide"
+   ]
+  },
+  {
+   "id": "audiobook-listener",
+   "name": "Audiobook Listener",
+   "blurb": "Listens on the drive and reads reviews to line up the next title.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.audible.com/",
+    "https://www.bookriot.com/",
+    "https://www.goodreads.com/",
+    "https://www.bookbub.com/",
+    "https://www.kirkusreviews.com/",
+    "https://www.libro.fm/",
+    "https://www.audiobooks.com/",
+    "https://www.penguinrandomhouseaudio.com/",
+    "https://www.downpour.com/",
+    "https://www.hoopladigital.com/"
+   ],
+   "searches": [
+    "best audiobooks this year",
+    "audible vs libro fm",
+    "best headphones for audiobooks",
+    "how to borrow free audiobooks from the library"
+   ]
+  },
+  {
+   "id": "film-buff",
+   "name": "Film Buff",
+   "blurb": "Watches a classic most weekends and reads criticism afterwards.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "everyday",
+   "urls": [
+    "https://www.rottentomatoes.com/",
+    "https://www.imdb.com/",
+    "https://www.rogerebert.com/",
+    "https://www.slashfilm.com/",
+    "https://www.collider.com/",
+    "https://www.avclub.com/",
+    "https://www.filmcomment.com/",
+    "https://www.empireonline.com/movies/",
+    "https://www.denofgeek.com/movies/",
+    "https://www.criterion.com/",
+    "https://www.mubi.com/",
+    "https://www.letterboxd.com/"
+   ],
+   "searches": [
+    "best movies of the year so far",
+    "scariest horror movies streaming",
+    "best 4k blu ray player",
+    "david lynch movies ranked"
+   ]
+  },
+  {
+   "id": "luxury-traveler",
+   "name": "Luxury Traveler",
+   "blurb": "Compares five-star hotels and first-class cabins for the next trip.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "high-value",
+   "urls": [
+    "https://www.cntraveler.com/",
+    "https://www.travelandleisure.com/",
+    "https://www.afar.com/",
+    "https://www.virtuoso.com/",
+    "https://www.fourseasons.com/",
+    "https://www.aman.com/",
+    "https://www.mrandmrssmith.com/",
+    "https://www.tablethotels.com/",
+    "https://www.classictravel.com/",
+    "https://www.belmond.com/"
+   ],
+   "searches": [
+    "best overwater bungalow maldives",
+    "first class vs business class",
+    "aman tokyo review",
+    "private jet membership cost"
+   ]
+  },
+  {
+   "id": "flagship-phone-buyer",
+   "name": "Flagship Phone Buyer",
+   "blurb": "Upgrades to the top model every year and follows every rumour beforehand.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "high-value",
+   "urls": [
+    "https://www.gsmarena.com/",
+    "https://www.phonearena.com/",
+    "https://www.theverge.com/phones",
+    "https://www.androidauthority.com/",
+    "https://9to5mac.com/",
+    "https://www.macrumors.com/",
+    "https://www.digitaltrends.com/mobile/",
+    "https://www.sammobile.com/",
+    "https://www.xda-developers.com/",
+    "https://www.androidcentral.com/",
+    "https://www.91mobiles.com/",
+    "https://www.gizmochina.com/"
+   ],
+   "searches": [
+    "best flagship phone",
+    "iphone vs samsung camera comparison",
+    "best trade in deals",
+    "are foldable phones worth it"
+   ]
+  },
+  {
+   "id": "new-car-shopper",
+   "name": "New Car Shopper",
+   "blurb": "Cross-shops SUVs and compares lease offers before visiting a dealer.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "high-value",
+   "urls": [
+    "https://www.caranddriver.com/",
+    "https://www.motortrend.com/",
+    "https://www.edmunds.com/",
+    "https://www.kbb.com/",
+    "https://www.cars.com/",
+    "https://www.autotrader.com/",
+    "https://www.cargurus.com/",
+    "https://www.jdpower.com/cars",
+    "https://www.roadandtrack.com/",
+    "https://www.consumerreports.org/cars/",
+    "https://www.carmax.com/"
+   ],
+   "searches": [
+    "best 3 row suv",
+    "lexus rx vs bmw x5",
+    "how much is my car worth",
+    "best lease deals this month"
+   ]
+  },
+  {
+   "id": "home-renovator",
+   "name": "High-End Home Renovator",
+   "blurb": "Is planning a designer kitchen and reads fixtures, finishes and appliances.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "high-value",
+   "urls": [
+    "https://www.houzz.com/",
+    "https://www.architecturaldigest.com/",
+    "https://www.dwell.com/",
+    "https://www.dezeen.com/",
+    "https://www.hgtv.com/design/rooms/kitchens",
+    "https://www.remodelista.com/",
+    "https://www.roomandboard.com/",
+    "https://www.elledecor.com/",
+    "https://www.housebeautiful.com/",
+    "https://www.hunker.com/",
+    "https://www.domino.com/",
+    "https://www.veranda.com/",
+    "https://www.countryliving.com/home-design/",
+    "https://www.thisoldhouse.com/kitchens"
+   ],
+   "searches": [
+    "how much does a kitchen remodel cost",
+    "best 36 inch induction range",
+    "quartz vs quartzite countertops",
+    "small bathroom remodel ideas"
+   ]
+  },
+  {
+   "id": "watch-collector",
+   "name": "Watch Collector",
+   "blurb": "Reads about mechanical watches and is saving for a grail piece.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "high-value",
+   "urls": [
+    "https://www.hodinkee.com/",
+    "https://wornandwound.com/",
+    "https://www.ablogtowatch.com/",
+    "https://www.watchuseek.com/",
+    "https://www.teddybaldassarre.com/",
+    "https://www.crownandcaliber.com/",
+    "https://www.watchfinder.co.uk/",
+    "https://www.jomashop.com/",
+    "https://www.watchtime.com/",
+    "https://www.chrono24.com/",
+    "https://www.watches.com/",
+    "https://www.ashford.com/",
+    "https://www.grand-seiko.com/"
+   ],
+   "searches": [
+    "rolex submariner waitlist",
+    "omega vs rolex resale value",
+    "best first luxury watch",
+    "how to wind an automatic watch"
+   ]
+  },
+  {
+   "id": "business-traveler",
+   "name": "Business Traveler",
+   "blurb": "Flies for work, chases lounge access and points, and compares cabins.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "high-value",
+   "urls": [
+    "https://thepointsguy.com/",
+    "https://onemileatatime.com/",
+    "https://viewfromthewing.com/",
+    "https://www.prioritypass.com/",
+    "https://upgradedpoints.com/",
+    "https://frequentmiler.com/",
+    "https://www.businesstraveller.com/",
+    "https://www.loungebuddy.com/",
+    "https://thriftytraveler.com/",
+    "https://www.aerolopa.com/",
+    "https://www.milesopedia.com/",
+    "https://www.headforpoints.com/",
+    "https://www.travelcodex.com/"
+   ],
+   "searches": [
+    "best business class credit card",
+    "loungebuddy vs priority pass",
+    "best business class to europe",
+    "how to upgrade to first class with miles"
+   ]
+  },
+  {
+   "id": "executive-education",
+   "name": "Executive MBA Prospect",
+   "blurb": "Weighs executive programs, tests and tuition against career plans.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "high-value",
+   "urls": [
+    "https://www.poetsandquants.com/",
+    "https://www.mba.com/",
+    "https://www.topmba.com/",
+    "https://www.find-mba.com/",
+    "https://www.edx.org/",
+    "https://www.coursera.org/",
+    "https://www.economist.com/whichmba",
+    "https://www.kellogg.northwestern.edu/",
+    "https://www.wharton.upenn.edu/",
+    "https://www.gmac.com/"
+   ],
+   "searches": [
+    "best executive mba programs",
+    "is an mba worth it",
+    "online mba cost comparison",
+    "gre or gmat for mba"
+   ]
+  },
+  {
+   "id": "premium-audio",
+   "name": "Premium Audio Buyer",
+   "blurb": "Reads about planar headphones, streamers and DACs before buying.",
+   "defaultOn": false,
+   "sensitive": false,
+   "pack": "high-value",
+   "urls": [
+    "https://www.head-fi.org/",
+    "https://www.stereophile.com/",
+    "https://www.headphones.com/",
+    "https://www.audeze.com/",
+    "https://www.audiosciencereview.com/",
+    "https://hifiman.com/",
+    "https://www.moon-audio.com/",
+    "https://www.audiogon.com/",
+    "https://www.usaudiomart.com/",
+    "https://www.psaudio.com/",
+    "https://www.naimaudio.com/"
+   ],
+   "searches": [
+    "best planar magnetic headphones",
+    "high end streamer for a hifi system",
+    "electrostatic vs planar headphones",
+    "best dac and amp stack"
+   ]
+  }
+ ]
+}

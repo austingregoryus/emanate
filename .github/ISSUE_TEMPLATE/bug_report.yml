@@ -1,0 +1,54 @@
+name: Bug report
+description: Emanate does not do what the README says it does.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. Please leave out anything personal: your Windows user name, paths under your home folder, addresses of servers on your network, and your own browsing. The lines that matter, with names taken out, are enough.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: version
+    attributes:
+      label: Emanate version
+      options:
+        - '0.1.0'
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser the personas use
+      options:
+        - Google Chrome
+        - Microsoft Edge
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Lines from the Log page
+      description: Only the lines around the problem, with anything personal taken out.

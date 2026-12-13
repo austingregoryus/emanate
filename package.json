@@ -1,0 +1,79 @@
+{
+  "name": "emanate",
+  "productName": "Emanate",
+  "version": "0.1.0",
+  "description": "Plausible decoy browsing as fictional personas, so the advertising profile attached to your connection is less accurate",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AustinGregoryUS/emanate.git"
+  },
+  "homepage": "https://github.com/AustinGregoryUS/emanate#readme",
+  "bugs": "https://github.com/AustinGregoryUS/emanate/issues",
+  "main": "src/desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "setup-electron": "node tools/setup-electron.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:live": "node --test --test-concurrency=1 --test-timeout=600000 \"live/*.test.js\"",
+    "engine": "node src/engine/cli.js",
+    "fingerprint": "node tools/fingerprint-check.js",
+    "vet": "node tools/vet-sites.js",
+    "probe": "node src/engine/cli.js probe",
+    "price": "node src/engine/cli.js price",
+    "self-audit": "node tools/self-audit.js",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "io.github.emanate",
+    "productName": "Emanate",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "data/**/*",
+      "!data/site-report.json",
+      "package.json",
+      "LICENSE",
+      "README.md"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "oneClick": false,
+      "shortcutName": "Emanate",
+      "allowToChangeInstallationDirectory": true,
+      "createStartMenuShortcut": true,
+      "createDesktopShortcut": true
+    }
+  },
+  "dependencies": {
+    "tldts": "7.6.6"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Austin Gregory"
+}

@@ -1,0 +1,20 @@
+{
+  "about": "For the price check: flights, hotels, large dynamic-pricing retailers (Best Buy, Home Depot, Staples, Zappos), and specialty shops. Travel URLs use {CHECKIN} (30 days out) and {CHECKOUT} (34 days out) so they never go stale, and read the lowest visible fare/nightly rate. Each scan opens these pages in a temporary profile that is deleted straight afterwards, and in the profiles of the personas that are switched on, and writes down both prices. Nothing is added to a cart, booked, or signed into.",
+  "pages": [
+    { "id": "google-flights-ord-lax", "label": "Google Flights, ORD to LAX (lowest)", "url": "https://www.google.com/travel/flights?q=Flights%20from%20ORD%20to%20LAX%20on%20{CHECKIN}%20through%20{CHECKOUT}", "mode": "min-visible" },
+    { "id": "kayak-flights-ord-lax", "label": "Kayak Flights, ORD to LAX (lowest)", "url": "https://www.kayak.com/flights/ORD-LAX/{CHECKIN}/{CHECKOUT}?sort=bestflight_a", "mode": "min-visible" },
+    { "id": "expedia-hotels-chicago", "label": "Expedia, Chicago Hotels (lowest)", "url": "https://www.expedia.com/Hotel-Search?destination=Chicago&startDate={CHECKIN}&endDate={CHECKOUT}", "mode": "min-visible" },
+    { "id": "bestbuy-sony-xm5", "label": "Best Buy, Sony WH-1000XM5 Headphones", "url": "https://www.bestbuy.com/site/sony-wh-1000xm5-wireless-noise-canceling-over-the-ear-headphones-black/6505727.p?skuId=6505727" },
+    { "id": "homedepot-dewalt-drill", "label": "Home Depot, DeWalt 20V Drill Kit", "url": "https://www.homedepot.com/p/DEWALT-20V-MAX-Cordless-1-2-in-Drill-Driver-2-20V-1-3Ah-Batteries-Charger-and-Bag-DCD771C2/204279858" },
+    { "id": "staples-copy-paper", "label": "Staples, Copy Paper 8.5x11 Case", "url": "https://www.staples.com/staples-8-5-x-11-copy-paper-20-lbs-92-brightness-500-sheets-ream-10-reams-carton-135848/product_135848" },
+    { "id": "zappos-brooks-ghost", "label": "Zappos, Brooks Ghost 16", "url": "https://www.zappos.com/p/brooks-ghost-16/product/9947506" },
+    { "id": "king-arthur-flour", "label": "King Arthur, Bread Flour 5 lb", "url": "https://shop.kingarthurbaking.com/items/bread-flour" },
+    { "id": "breadtopia-banneton", "label": "Breadtopia, round banneton", "url": "https://breadtopia.com/store/breadtopia-banneton-round/" },
+    { "id": "burpee-tomato", "label": "Burpee, Summer Star tomato seeds", "url": "https://www.burpee.com/products/summer-star-hybrid-tomato-prod600551" },
+    { "id": "gardeners-trellis", "label": "Gardener's Supply, A-frame trellis", "url": "https://www.gardeners.com/products/titan-a-frame-trellis" },
+    { "id": "sweet-marias-guatemala", "label": "Sweet Maria's, Guatemala Chuacus green coffee", "url": "https://www.sweetmarias.com/products/guatemala-fto-honey-process-chuacus-8916" },
+    { "id": "fellow-kettle", "label": "Fellow, Stagg EKG kettle", "url": "https://fellowproducts.com/products/stagg-ekg-electric-pour-over-kettle" },
+    { "id": "whole-latte-love-gaggia", "label": "Whole Latte Love, Gaggia Classic GT", "url": "https://www.wholelattelove.com/products/gaggia-classic-gt" },
+    { "id": "the-sill-potting-mix", "label": "The Sill, potting mix", "url": "https://www.thesill.com/products/premium-potting-mix" }
+  ]
+}

@@ -1,0 +1,34 @@
+# Installed dependencies (restored with `npm install`, then `npm run setup-electron`)
+node_modules/
+
+# Build output: installer, portable exe and the unpacked app (restored with `npm run dist`)
+dist/
+
+# Local run state and reports (personas' browser profiles, stats, scan reports, probe data)
+.local/
+data/site-report.json
+
+# Keys and certificates (the tests make their own, afresh, every time they run)
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Logs, network logs and crash dumps, from the app or from a test or an audit
+*.log
+*.netlog
+netlog*.json
+*.dmp
+Crashpad/
+crashpad/
+
+# Secrets of any kind
+.env
+.env.*
+
+# Editor and system clutter
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/

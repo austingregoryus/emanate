@@ -1,0 +1,16 @@
+name: Suggestion
+description: An idea for a new feature, a persona, or a page the checks should read.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What it would do, and what it would let someone do that they cannot now.
+    validations:
+      required: true
+  - type: textarea
+    id: keep
+    attributes:
+      label: How it keeps the promises
+      description: Emanate never disguises the browser, never clicks an advertisement or signs in, and never browses before Background mode is switched on. Say how the idea fits with that.
