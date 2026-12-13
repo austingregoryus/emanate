@@ -29,6 +29,7 @@
     "appId": "io.github.emanate",
     "productName": "Emanate",
     "npmRebuild": false,
+    "afterPack": "tools/after-pack.js",
     "directories": {
       "output": "dist",
       "buildResources": "build"
