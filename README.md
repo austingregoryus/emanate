@@ -137,8 +137,9 @@ A snapshot from 13 December 2026: eleven runs of the effect check over five days
 
 On the [releases page](https://github.com/AustinGregoryUS/emanate/releases/latest):
 
-- **`Emanate Setup <version>.exe`** installs for your Windows account only. No administrator rights, no auto-updater.
-- **`Emanate <version>.exe`** is portable: run it from any folder.
+- **`Emanate-Setup-<version>.exe`** installs for your Windows account only. No administrator rights, no auto-updater.
+- **`Emanate-<version>.exe`** is portable: run it from any folder.
+- **`SHA256SUMS.txt`** holds the checksums of both.
 
 The builds are not code-signed, so Windows asks you to confirm the first time ("More info", then "Run anyway"). That is what a build from one person looks like.
 
