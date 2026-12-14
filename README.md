@@ -101,7 +101,7 @@ Never, until Background mode is switched on. Then, after two quiet minutes on th
 
 ### Personas
 
-32, in two packs. **Everyday** (24, six of them on by default): a sourdough baker, a backyard gardener, a road cyclist, a houseplant parent and so on. **High-value** (8, all off by default): the kinds of shopper that advertising pays most to reach. Each has 10 to 14 hand-vetted public pages and four searches of its own.
+32, in two packs. **Everyday** (24, six of them on by default): a sourdough baker, a backyard gardener, a road cyclist, a houseplant parent and so on. **High-value** (8, all off by default): the kinds of shopper that advertising pays most to reach. Each has 14 to 18 hand-vetted public pages and four searches of its own.
 
 None is about health, politics, religion, sexuality, money trouble, family, age, origin, weapons, alcohol, drugs or gambling. That rule is checked in code, for the written personas and for any made later with a model.
 
@@ -126,7 +126,7 @@ A snapshot from 13 December 2026: eleven runs of the effect check over five days
 
 - **8 of 34 personas** were shown more advertising about their interest than a clean profile on the same pages, beyond doubt: ahead in 8 to 11 runs out of 10 or 11, behind in none, and still called after allowing for 34 personas being checked at once.
 - **Most of that was the personas' own sites following them around:** 190 of the 219 on-topic adverts. Advertising about the interest from *other* advertisers was rare — 29 adverts, across three personas.
-- **26 personas cannot be seen either way.** The ten pages the check reads carry almost no advertising about their interests. That is "nothing to compare", not "no effect".
+- **26 personas cannot be seen either way.** The ten pages the check read up to that snapshot carry almost no advertising about their interests; twelve more pages have been added since, to give it more to go on. That is "nothing to compare", not "no effect".
 - **The price check has seen no stable difference.** Of 114 comparisons, 106 showed the same price to a persona's profile and to a fresh one; 4 showed the persona a higher price; none a lower one.
 
 ## Install
@@ -320,7 +320,7 @@ Everything is in one folder: `%APPDATA%\Emanate`, or the one named by `EMANATE_D
 
 Are the personas changing what advertisers think of this connection? Two sides are compared on the same pages. The treatment side is each persona's own browser profile. The control side is one separate profile that never reads anything but the check's pages.
 
-Each run picks four of ten general-audience pages that carry advertising (`data/probe.json`) and reads them in every profile, both sides in the same run. Advertisers are read from advert links and from the answers advertising code receives — **never clicked**. An advert is *on-topic* when its advertiser is one of the persona's own sites, or its domain, wording or address contains one of the persona's keywords.
+Each run picks four of twenty-two general-audience pages that carry advertising (`data/probe.json`) and reads them in every profile, both sides in the same run. Advertisers are read from advert links and from the answers advertising code receives — **never clicked**. An advert is *on-topic* when its advertiser is one of the persona's own sites, or its domain, wording or address contains one of the persona's keywords.
 
 For each persona, each run is one comparison: its on-topic share against the clean profile's on the same pages, weighed by how many adverts each side was shown. The p-value is the share of ways of swapping the two sides of whole runs that give a record at least as good (every way is tried while there are few runs; beyond that they are sampled). Each run is treated as one unit because adverts come in bunches, on a page and from run to run; an earlier version tested each advert on its own, which made differences look far more certain than they were.
 

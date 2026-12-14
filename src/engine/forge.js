@@ -20,7 +20,7 @@ const { detectChallenge, challengeProbe } = require('./challenge');
 const { jsonFrom } = require('./ai');
 const { PLAIN_WORDS } = require('./probe');
 
-const WANT_SITES = 12; // what a made persona aims for (the written ones have 10 to 14)
+const WANT_SITES = 12; // what a made persona aims for (the written ones have 14 to 18)
 const MOST_SITES = 14;
 const LEAST_SEARCHES = 8;
 const MOST_SEARCHES = 20;

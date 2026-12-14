@@ -10,7 +10,19 @@
     { "id": "news-post", "url": "https://www.nypost.com/", "label": "New York Post" },
     { "id": "food-taste", "url": "https://www.tasteofhome.com/", "label": "Taste of Home" },
     { "id": "sport-espn", "url": "https://www.espn.com/", "label": "ESPN" },
-    { "id": "news-usatoday", "url": "https://www.usatoday.com/", "label": "USA Today" }
+    { "id": "news-usatoday", "url": "https://www.usatoday.com/", "label": "USA Today" },
+    { "id": "fit-menshealth", "url": "https://www.menshealth.com/", "label": "Men's Health" },
+    { "id": "weather-wunderground", "url": "https://www.wunderground.com/", "label": "Weather Underground" },
+    { "id": "life-buzzfeed", "url": "https://www.buzzfeed.com/", "label": "BuzzFeed" },
+    { "id": "food-pioneerwoman", "url": "https://www.thepioneerwoman.com/", "label": "The Pioneer Woman" },
+    { "id": "news-usnews", "url": "https://www.usnews.com/", "label": "U.S. News & World Report" },
+    { "id": "sport-si", "url": "https://www.si.com/", "label": "Sports Illustrated" },
+    { "id": "news-abc", "url": "https://www.abcnews.go.com/", "label": "ABC News" },
+    { "id": "home-womansday", "url": "https://www.womansday.com/", "label": "Woman's Day" },
+    { "id": "tech-wired", "url": "https://www.wired.com/", "label": "Wired" },
+    { "id": "home-goodhousekeeping", "url": "https://www.goodhousekeeping.com/", "label": "Good Housekeeping" },
+    { "id": "life-cosmopolitan", "url": "https://www.cosmopolitan.com/", "label": "Cosmopolitan" },
+    { "id": "science-popsci", "url": "https://www.popsci.com/", "label": "Popular Science" }
   ],
   "interests": {
     "sourdough-baker": { "domains": ["brodandtaylor.com", "mockmill.com", "nutrimill.com"], "keywords": ["sourdough", "bread", "baking", "baker", "flour", "yeast", "dough", "banneton", "dutch oven", "loaf"] },

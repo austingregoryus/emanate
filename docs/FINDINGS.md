@@ -33,7 +33,9 @@ the app and a few days of patience can take the same kind.
   separate profile that never reads anything but the check's pages.
 - **Ten general-audience pages that carry advertising** (news, weather and the
   like; they are listed in `data/probe.json`). Each run picks four of them at
-  random and reads them in every profile, both sides in the same run.
+  random and reads them in every profile, both sides in the same run. (The
+  list has grown to 22 pages since; every reading here was taken on the first
+  ten.)
 - **What is read.** On each page, the adverts: who is advertising, taken from
   the advert's link (which is never followed), and the words shown with it.
 - **What counts as on-topic.** An advert whose advertiser is one of the
