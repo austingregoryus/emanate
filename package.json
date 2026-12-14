@@ -1,7 +1,7 @@
 {
   "name": "emanate",
   "productName": "Emanate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Plausible decoy browsing as fictional personas, so the advertising profile attached to your connection is less accurate",
   "private": true,
   "license": "MIT",

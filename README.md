@@ -25,7 +25,7 @@ It is noise, not a mask. Nothing about you is hidden: your address, your machine
 
 Whether that makes the picture any *less accurate* is the fair question, and the app carries its own measurement of what it can see. In short: after five days, the personas' browser profiles were being treated as the people they pretend to be, beyond doubt for 8 of 34. Whether that reaches the profile attached to *you* is not something the app can measure. The details, with everything that is still unknown, are in [Findings so far](docs/FINDINGS.md).
 
-Emanate is a window and a tray icon for one Windows PC. It has no account, no server, no telemetry and no auto-updater. It is at 0.1.0, and a one-person project: read the findings before deciding what to expect from it.
+Emanate is a window and a tray icon for one Windows PC. It has no account, no server, no telemetry and no auto-updater. It is at 0.1.1, and a one-person project: read the findings before deciding what to expect from it.
 
 ## Contents
 
