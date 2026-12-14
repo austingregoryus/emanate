@@ -412,7 +412,7 @@
                 <td class="r">${int(r.hitsControl)}/${int(r.nControl)} (${pct(r.shareControl)})</td>
                 <td class="r">${int(r.compared) ? `${int(r.ahead)} of ${int(r.compared)}` : '—'}</td>
                 <td class="r">${r.ownTreatment === null || r.ownTreatment === undefined ? '—' : `${int(r.ownTreatment)} of ${int(r.hitsTreatment)}`}</td>
-                <td class="r">${r.p === null || r.p === undefined ? '—' : r.p.toFixed(3)}</td>
+                <td class="r">${r.p === null || r.p === undefined ? '—' : r.p < 0.001 ? '&lt;0.001' : r.p.toFixed(3)}</td>
               </tr>`,
             )
             .join('')}
@@ -423,7 +423,7 @@
         <div class="row">
           <div>
             <div class="label">Automatic effect check</div>
-            <div class="small muted">Runs at most twice a day while background mode is on and the computer is idle, whatever the active hours.</div>
+            <div class="small muted">Runs at most twice a day while background mode is on and the computer is idle, whatever the active hours, and never within six hours of the last run.</div>
           </div>
           <label class="switch"><input type="checkbox" data-setting="probe.enabled" ${probeOn ? 'checked' : ''}><span></span></label>
         </div>

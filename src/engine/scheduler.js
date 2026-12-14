@@ -89,6 +89,17 @@ function createScheduler(deps) {
 
   const budgetOk = (bg) => !deps.sessionsToday || deps.sessionsToday() < bg.dailySessionBudget;
   const stillIdle = (bg, idle) => idle >= bg.idleMinutes * 60;
+  // Whether enough time has passed since this scheduler's last run began.
+  // `minSpacingMinutes` is a limit of the effect check's alone (see
+  // probeSchedule): its two runs a day were landing an hour apart, in the
+  // same quiet stretch of the night, which made them less like two readings
+  // than like one. `deps.lastRunStartedAt` gives that moment in
+  // milliseconds, or null when nothing has run yet.
+  const spacedOk = (bg) => {
+    if (!deps.lastRunStartedAt || !(bg.minSpacingMinutes > 0)) return true;
+    const last = deps.lastRunStartedAt();
+    return !last || now().getTime() - last >= bg.minSpacingMinutes * 60000;
+  };
 
   function cancel(reason) {
     if (!pending) return;
@@ -124,7 +135,7 @@ function createScheduler(deps) {
       else if (!inActiveHours(bg.activeHours, now())) cancel('outside the active hours, so the arranged session was dropped');
       return status();
     }
-    if (!stillIdle(bg, idle) || !budgetOk(bg) || !inActiveHours(bg.activeHours, now())) return status();
+    if (!stillIdle(bg, idle) || !budgetOk(bg) || !inActiveHours(bg.activeHours, now()) || !spacedOk(bg)) return status();
     const minutes = bg.minDelayMinutes + random() * (bg.maxDelayMinutes - bg.minDelayMinutes);
     const at = now().getTime() + Math.round(minutes * 60000);
     pending = { at, reason: 'idle', timer: null };
@@ -152,6 +163,7 @@ function createScheduler(deps) {
     // Whatever is checked again here also keeps tick() from arranging another.
     if (!bg.enabled) log('scheduler: background mode is off, so nothing was run');
     else if (!stillIdle(bg, idle)) log('scheduler: the computer is in use again, so the session was dropped');
+    else if (!spacedOk(bg)) log('scheduler: the session was dropped: too soon after the last one');
     else if (!budgetOk(bg) || !inActiveHours(bg.activeHours, now())) log('scheduler: the session was dropped: budget or active hours');
     else return execute('idle'); // it reports its own start and end
     changed();

@@ -292,7 +292,7 @@ Pass `--data <folder>` to keep everything in a separate directory.
 | `session.minDwellSeconds` / `maxDwellSeconds` | `4` / `12` | 1–120 / 1–180 | Time spent on a page |
 | `session.minGapSeconds` / `maxGapSeconds` | `10` / `30` | 0–300 / 0–600 | Pause between sites |
 | `session.maxHops` | `2` | 0–5 | Same-site links followed from one landing |
-| `probe.enabled` | `false` | on / off | Run the effect check by itself (at most twice a day, while the computer is idle) |
+| `probe.enabled` | `false` | on / off | Run the effect check by itself (at most twice a day and six hours apart, while the computer is idle) |
 
 ## Where data lives
 
@@ -327,7 +327,7 @@ For each persona, each run is one comparison: its on-topic share against the cle
 - **Evidence it works** needs at least 20 adverts on each side, at least 3 days of runs, and a p-value that stands up across all the personas checked at once (Benjamini–Hochberg, 5%). With thirty personas, one or two would pass 5% by luck alone. A lead that does not stand up is reported as *"More than the clean profile, but not yet beyond doubt"*.
 - **No effect seen** needs at least 7 days, and at least 20 adverts about the interest on the two sides together. Where these pages carry almost no advertising about a persona's interest, the check says so — *"cannot see this persona either way"* — rather than reporting no effect.
 - Before those thresholds it reports **Too early to say**.
-- The check keeps no active hours. It runs whenever the computer is idle, so that both sides are read at the same moment whatever the hour.
+- The check keeps no active hours. It runs whenever the computer is idle, so that both sides are read at the same moment whatever the hour. The day's two runs are kept at least six hours apart: each run is one reading, and two runs an hour apart in the same quiet night would read the same hour's advertising twice.
 - Each on-topic advert is sorted by who paid for it. **From its own sites** counts adverts from sites the persona has read: a site follows a visitor around, so those show that it remembers the visit. Adverts from other advertisers are the plainer sign that the interest itself has been taken up.
 - A verdict is about the persona's own browser profile. It cannot see inside data-broker databases, and it says nothing about the profile attached to any other browser on the connection.
 

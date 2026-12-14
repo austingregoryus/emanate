@@ -214,13 +214,19 @@ a {
   margin: 2px 0 18px;
 }
 /* Two things on one line, as far apart as the room allows: a heading and its
-   button, a label and its switch. They stack when the window is narrow. */
+   button, a label and its switch. The first takes the room the other leaves
+   and wraps its words there, rather than pushing the other down a line. They
+   stack when the window is narrow. */
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 16px;
+}
+.row > :first-child {
+  flex: 1 1 0;
+  min-width: min(100%, 18rem);
 }
 .section {
   margin-top: 26px;

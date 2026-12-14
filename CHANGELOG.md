@@ -2,6 +2,11 @@
 
 Changes are noted here in plain words. Emanate has no auto-updater: a new version is a new download.
 
+## Unreleased
+
+- **The effect check's two runs a day are kept at least six hours apart.** They had been landing an hour or two apart, in the same quiet stretch of the night, which made them less like two readings than like one. A run started by hand is not held back.
+- A p-value below 0.001 is shown as `<0.001` in the effect check's table, where it used to be rounded to `0.000`.
+
 ## 0.1.0 — 13 December 2026
 
 First release.

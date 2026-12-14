@@ -81,6 +81,8 @@ test('the window and the command line both schedule the effect check through the
   for (const file of ['src/desktop/main.js', 'src/engine/cli.js']) {
     const text = read(file);
     assert.match(text, /settings: \(\) => probeSchedule\(runtime\.settings\.get\(\)\)/, `${file} schedules the effect check with probeSchedule`);
+    // The six-hour spacing is kept from that moment: a scheduler not told it would space nothing.
+    assert.match(text, /lastRunStartedAt: \(\) => runtime\.probeLastStartedAt\(\)/, `${file} tells the scheduler when the last run began`);
     assert.ok(!/dailyBudget:/.test(text), `${file} sets no limit of its own`);
   }
 });

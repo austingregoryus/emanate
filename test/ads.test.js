@@ -10,7 +10,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { advertiserFrom, advertisersIn, matchesInterest, packedDestination } = require('../src/engine/ads');
 const { indexAdtech } = require('../src/engine/trackers');
-const { loadProbe, probeRunsOn } = require('../src/engine/probe');
+const { loadProbe, probeRunsOn, lastProbeStart } = require('../src/engine/probe');
 
 const index = indexAdtech([
   { key: 'doubleclick.net', company: 'Google', category: 'advertising' },
@@ -98,6 +98,9 @@ test('the effect check\'s data is read strictly', (t) => {
   }
   assert.equal(probeRunsOn({ probe: dir }, '2026-12-08'), 2, 'r1 and the late one');
   assert.equal(probeRunsOn({ probe: dir }, '2026-12-09'), 1, 'r2');
+  assert.equal(lastProbeStart({ probe: dir }), Date.parse(at(9, 9, 0)), 'the latest run is the one that began last, not the one with the last name in the file');
+  fs.rmSync(path.join(dir, 'observations.jsonl'));
+  assert.equal(lastProbeStart({ probe: dir }), null, 'nothing has run yet');
 });
 
 test('a Bing click address carries its destination packed as base64', () => {

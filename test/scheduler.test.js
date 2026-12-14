@@ -220,12 +220,12 @@ test('the effect check is held to twice a day by the same scheduler, under the n
   assert.equal(settings.background.dailySessionBudget, 2, "the day's limit, under the name the scheduler reads");
   assert.equal(settings.background.enabled, true, 'on when background mode and the check both are');
   assert.equal(probeSchedule(sanitizeSettings({ probe: { enabled: false }, background: { enabled: true } }).values).background.enabled, false, 'off when the check itself is switched off');
-  assert.deepEqual([settings.background.minDelayMinutes, settings.background.maxDelayMinutes, settings.background.idleMinutes], [20, 90, 1]);
+  assert.deepEqual([settings.background.minDelayMinutes, settings.background.maxDelayMinutes, settings.background.idleMinutes, settings.background.minSpacingMinutes], [20, 90, 1, 6 * 60], 'twenty to ninety minutes after idleness, and six hours after the last run began');
   // The active hours are for sessions. The check is a measurement, and runs whenever the computer is idle.
   assert.equal(settings.background.activeHours, null, 'the active hours are not carried over to the check');
   // (The limit was once written under another name, so the scheduler never saw it: the check ran as often as idle time allowed, five or six times a night, half an hour each.)
   const arranged = [];
-  const schedulerFor = (runsToday) =>
+  const schedulerFor = (runsToday, lastRunStartedAt) =>
     createScheduler({
       now: () => new Date(2026, 11, 10, 1, 4),
       log: () => {},
@@ -235,6 +235,7 @@ test('the effect check is held to twice a day by the same scheduler, under the n
       settings: () => settings,
       idleSeconds: async () => 3600,
       sessionsToday: () => runsToday,
+      lastRunStartedAt,
       choosePersona: () => 'probe',
       run: async () => ({ visits: [] }),
     });
@@ -243,6 +244,25 @@ test('the effect check is held to twice a day by the same scheduler, under the n
   await schedulerFor(1).tick();
   assert.equal(arranged.length, 1, 'one run today: the second is arranged, at one in the morning, outside the active hours');
   assert.ok(arranged[0] >= 20 * MINUTE && arranged[0] <= 90 * MINUTE, 'twenty to ninety minutes ahead');
+  // (The day's two runs were landing an hour apart, both in the small hours: two readings of the same hour.)
+  const midnight = new Date(2026, 11, 10, 0, 0).getTime();
+  await schedulerFor(1, () => midnight).tick();
+  assert.equal(arranged.length, 1, 'a run began an hour ago: the next is not arranged yet');
+  await schedulerFor(1, () => null).tick();
+  assert.equal(arranged.length, 2, 'nothing has run yet, as far as the scheduler is told: one is arranged');
+  const spaced = createScheduler({ now: () => new Date(2026, 11, 10, 8, 0), log: () => {}, random: () => 0.5, setTimer: (fn, ms) => (arranged.push(ms), arranged.length), clearTimer: () => {}, settings: () => settings, idleSeconds: async () => 3600, sessionsToday: () => 1, lastRunStartedAt: () => midnight, choosePersona: () => 'probe', run: async () => ({ visits: [] }) });
+  await spaced.tick();
+  assert.equal(arranged.length, 3, 'eight hours after a run began, the next may be arranged again');
+  // A run asked for by hand is not held back, and a session is never spaced.
+  const w = world();
+  w.enabled = true;
+  const spacedSettings = () => ({ ...w.settings(), background: { ...w.settings().background, minSpacingMinutes: 6 * 60 } });
+  const byHand = createScheduler({ ...w, settings: spacedSettings, now: () => new Date(2026, 11, 10, 2, 30), lastRunStartedAt: () => midnight });
+  await byHand.tick();
+  assert.equal(byHand.status().state, 'waiting', 'within the spacing nothing is arranged');
+  await byHand.runNow();
+  assert.equal(w.runs.length, 1, 'and by hand it runs all the same');
+  assert.equal(sanitizeSettings({ background: { enabled: true } }).values.background.minSpacingMinutes, undefined, 'sessions have no spacing of their own');
   // The sessions on the same settings keep the hours.
   const before = arranged.length;
   const sessions = createScheduler({ now: () => new Date(2026, 11, 10, 1, 4), log: () => {}, setTimer: (fn, ms) => (arranged.push(ms), arranged.length), clearTimer: () => {}, settings: () => sanitizeSettings({ background: { enabled: true, idleMinutes: 1, activeHours: { start: 9, end: 22 } } }).values, idleSeconds: async () => 3600, run: async () => ({ visits: [] }) });

@@ -540,13 +540,14 @@ function start() {
         updateTray();
         broadcast();
       },
-      // The effect check's own limits: at most twice a day (see probeSchedule).
+      // The effect check's own limits: at most twice a day, and six hours apart (see probeSchedule).
       settings: () => probeSchedule(runtime.settings.get()),
       idleSeconds: async () => {
         lastIdle = powerMonitor.getSystemIdleTime();
         return lastIdle;
       },
       sessionsToday: () => runtime.probeRunsOn(localDay()),
+      lastRunStartedAt: () => runtime.probeLastStartedAt(),
       visitsToday: () => 0,
       choosePersona: () => 'probe',
       run: (job) => runtime.runEffectProbe({ shouldStop: job.shouldStop }),

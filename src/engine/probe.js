@@ -210,8 +210,35 @@ function probeRunsOn(dirs, day) {
   return runs.size;
 }
 
-// How often the effect check may run: twice a day.
+// When the latest run of the check began: the earliest reading of whichever
+// run began last, in milliseconds since the epoch, or null before there has
+// been one. The scheduler keeps the next run apart from this moment, and asks
+// on every poll while the computer is idle, so the readings are read again
+// only once the file has changed.
+let readingsSeen = null; // the readings file as last read: its size, its time of change, and the answer
+
+function lastProbeStart(dirs) {
+  const file = path.join(dirs.probe, 'observations.jsonl');
+  const stat = fs.statSync(file, { throwIfNoEntry: false });
+  if (!stat) return null;
+  if (readingsSeen && readingsSeen.file === file && readingsSeen.size === stat.size && readingsSeen.modified === stat.mtimeMs) return readingsSeen.answer;
+  const began = new Map(); // run id -> the time of its earliest reading
+  for (const observation of readLines(file)) {
+    const at = observation && Date.parse(observation.at);
+    if (!observation || typeof observation.runId !== 'string' || at !== at) continue;
+    began.set(observation.runId, Math.min(at, began.has(observation.runId) ? began.get(observation.runId) : at));
+  }
+  readingsSeen = { file, size: stat.size, modified: stat.mtimeMs, answer: began.size ? Math.max(...began.values()) : null };
+  return readingsSeen.answer;
+}
+
+// How often the effect check may run: twice a day, and never less than six
+// hours after the last one began. Each run is one reading in the statistics,
+// and two runs an hour apart, in the same quiet stretch of night, read the
+// same hour's advertising twice: they were less like two readings than like
+// one.
 const PROBE_RUNS_A_DAY = 2;
+const PROBE_MIN_SPACING_MINUTES = 6 * 60;
 
 // The settings the effect check is scheduled by. It runs on the same
 // scheduler as a session, with limits of its own: at most twice a day, never
@@ -235,6 +262,7 @@ function probeSchedule(settings) {
       ...settings.background,
       enabled: Boolean(settings.background.enabled && settings.probe.enabled),
       dailySessionBudget: PROBE_RUNS_A_DAY,
+      minSpacingMinutes: PROBE_MIN_SPACING_MINUTES,
       minDelayMinutes: 20,
       maxDelayMinutes: 90,
       idleMinutes: Math.max(1, settings.background.idleMinutes),
@@ -243,4 +271,4 @@ function probeSchedule(settings) {
   };
 }
 
-module.exports = { loadProbe, keywordsFrom, PLAIN_WORDS, observePage, runProbe, probeSummary, probeRunsOn, probeSchedule, PROBE_RUNS_A_DAY };
+module.exports = { loadProbe, keywordsFrom, PLAIN_WORDS, observePage, runProbe, probeSummary, probeRunsOn, lastProbeStart, probeSchedule, PROBE_RUNS_A_DAY, PROBE_MIN_SPACING_MINUTES };

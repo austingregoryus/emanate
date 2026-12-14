@@ -432,10 +432,11 @@ async function watch(options, runtime, log) {
     onChange: (state) => {
       if (state.state === 'scheduled') log(`effect check: next one at ${new Date(state.scheduledFor).toLocaleTimeString()}`);
     },
-    // The effect check's own limits: at most twice a day (see probeSchedule).
+    // The effect check's own limits: at most twice a day, and six hours apart (see probeSchedule).
     settings: () => probeSchedule(runtime.settings.get()),
     idleSeconds: createIdleProbe(),
     sessionsToday: () => runtime.probeRunsOn(localDay()),
+    lastRunStartedAt: () => runtime.probeLastStartedAt(),
     visitsToday: () => 0,
     choosePersona: () => 'probe',
     run: (job) => runtime.runEffectProbe({ shouldStop: job.shouldStop }),

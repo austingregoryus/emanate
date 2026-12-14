@@ -15,7 +15,7 @@ const { findInstalledChannel, launchPersonaBrowser } = require('./browser');
 const { runSession, visitSite } = require('./session');
 const { createSearch } = require('./search');
 const { recordSession } = require('./stats');
-const { loadProbe, runProbe, probeSummary, probeRunsOn: countProbeRuns } = require('./probe');
+const { loadProbe, runProbe, probeSummary, probeRunsOn: countProbeRuns, lastProbeStart } = require('./probe');
 const { loadPriceConfig, runPriceCheck: execPriceCheck, priceSummary: readPriceSummary } = require('./price');
 const { createAi } = require('./ai');
 const { forge: makePersonas, throwawayOpen } = require('./forge');
@@ -176,6 +176,7 @@ function createRuntime(options = {}) {
 
   const effectSummary = () => probeSummary(dirs);
   const probeRunsOn = (day) => countProbeRuns(dirs, day);
+  const probeLastStartedAt = () => lastProbeStart(dirs);
 
   function priceConfig() {
     return loadPriceConfig(options.pricePath || path.join(DATA_DIR, 'price.json'));
@@ -380,6 +381,7 @@ function createRuntime(options = {}) {
     runEffectProbe,
     effectSummary,
     probeRunsOn,
+    probeLastStartedAt,
     priceConfig,
     runPriceCheck,
     priceSummary,
