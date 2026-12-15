@@ -49,10 +49,18 @@ const INSTALLED = CHANNEL_PATHS[process.platform] || {};
 // on top of it, so it keeps loading and laying out as if someone were
 // reading. For Edge, the same switch also stops it signing the persona
 // profile into the Microsoft account signed in to Windows. Both are features
-// of the browser on Windows; on the other systems nothing is switched off.
+// of the browser on Windows; the other systems need neither.
 const FEATURE_SWITCHES = {
   win32: { chrome: ['CalculateNativeWinOcclusion'], msedge: ['CalculateNativeWinOcclusion', 'msImplicitSignin'] },
 };
+
+// Switched off on every system. The media router is the part of the browser
+// that looks for devices to cast to on the local network and, having found
+// one, connects to it. A persona never casts, and no page can see whether it
+// is there. Left on, the browser connected to a device on the network it was
+// started on about five seconds after every start, with only the stand-in
+// site open.
+const OFF_EVERYWHERE = ['MediaRouter'];
 
 // Public resolvers that answer over HTTPS. Chosen per persona profile as the
 // browser's own "Use secure DNS" setting, so that one browser, and nothing
@@ -124,7 +132,7 @@ function freePort() {
 
 // The switches the browser is started with, all of them.
 function launchSwitches({ profileDir, port, channel, windowMode = 'normal', extraArgs = [], features }) {
-  features = features || (FEATURE_SWITCHES[process.platform] || {})[channel] || [];
+  features = features || [...((FEATURE_SWITCHES[process.platform] || {})[channel] || []), ...OFF_EVERYWHERE];
   const switches = [
     `--user-data-dir=${profileDir}`,
     `--remote-debugging-port=${port}`,

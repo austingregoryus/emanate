@@ -23,7 +23,7 @@ These are not preferences. Each is checked by a test in `test/policy.test.js` or
 - Only the app's own page, in the app's own window, may ask the app for anything; the page is given a fixed, small set of functions and nothing else.
 - The window loads nothing from the network and runs no inline code.
 - The app's own process opens nothing off the machine, the engine behind the window included: the spell checker's dictionary is looked for on the machine and never fetched.
-- The browser a session starts is the one installed on the machine, started undisguised, and the code that starts it never names the browser profile you really use.
+- The browser a session starts is the one installed on the machine, started undisguised, and the code that starts it never names the browser profile you really use. The features of it that are switched off are written down in one place in `src/engine/browser.js`, each with its reason, and none of them may be something a page can see.
 - That code has no way to write or delete a file of its own. The one file written inside a persona's profile is the resolver choice, and the one thing taken out of one is its cache.
 - The window and the command line share one rule for choosing the next persona and one set of limits for the effect check, rather than each keeping a copy.
 - Nothing private is in the repository: no key or token, no address from anyone's home network, no user name in a path.
