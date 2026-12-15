@@ -10,20 +10,16 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
 const { startFixture, HOST_ARGS } = require('../test/fixture-server');
+const { browserCommandLines } = require('../test/helpers');
 const { launchPersonaBrowser, profileDirFor, findInstalledChannel } = require('../src/engine/browser');
 const { layout } = require('../src/engine/store');
 const { sleep } = require('../src/engine/cdp');
 
 // The command line of the browser process started for this profile folder.
 function browserCommandLine(profileDir) {
-  const script = `Get-CimInstance Win32_Process -Filter "Name='chrome.exe' OR Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${profileDir.replace(/'/g, "''")}*' -and $_.CommandLine -notlike '*--type=*' } | Select-Object -First 1 -ExpandProperty CommandLine`;
-  try {
-    return execFileSync('powershell', ['-NoProfile', '-Command', script], { encoding: 'utf8' }).trim() || null;
-  } catch {
-    return null;
-  }
+  const lines = browserCommandLines() || [];
+  return lines.find((line) => line.includes(profileDir) && !line.includes('--type=')) || null;
 }
 
 function switchesOf(commandLine) {

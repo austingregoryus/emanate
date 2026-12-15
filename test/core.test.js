@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { tmpDir } = require('./helpers');
 const store = require('../src/engine/store');
@@ -105,9 +106,14 @@ test('store: a file is read back whole, a missing file reads as the fallback, an
 test('store: local days and the layout of the data folder', (t) => {
   assert.equal(store.localDay(new Date(2026, 0, 5)), '2026-01-05');
   assert.equal(store.localDay(new Date(2026, 11, 31)), '2026-12-31');
-  const dirs = store.layout(path.join('C:', 'data'));
-  assert.equal(dirs.profiles, path.join('C:', 'data', 'profiles'));
-  assert.equal(dirs.activity, path.join('C:', 'data', 'activity.jsonl'));
-  assert.equal(store.resolveDataDir({ EMANATE_DATA_DIR: path.join('C:', 'x') }), path.join('C:', 'x'));
-  assert.match(store.resolveDataDir({ APPDATA: path.join('C:', 'roaming') }), /Emanate$/);
+  const dirs = store.layout(path.join('data', 'of', 'test'));
+  assert.equal(dirs.profiles, path.join('data', 'of', 'test', 'profiles'));
+  assert.equal(dirs.activity, path.join('data', 'of', 'test', 'activity.jsonl'));
+  // A folder named on the command line wins, wherever it is.
+  assert.equal(store.resolveDataDir({ EMANATE_DATA_DIR: path.join('elsewhere', 'x') }), path.resolve('elsewhere', 'x'));
+  // Without one, each system's own place for an application's settings.
+  const home = os.homedir();
+  if (process.platform === 'win32') assert.equal(store.resolveDataDir({ APPDATA: path.join('C:', 'roaming') }), path.join('C:', 'roaming', 'Emanate'));
+  else if (process.platform === 'darwin') assert.equal(store.resolveDataDir({ HOME: home }), path.join(home, 'Library', 'Application Support', 'Emanate'));
+  else assert.equal(store.resolveDataDir({ XDG_CONFIG_HOME: path.join(home, 'settings') }), path.join(home, 'settings', 'emanate'));
 });

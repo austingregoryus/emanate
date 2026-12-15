@@ -13,30 +13,46 @@
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const net = require('node:net');
+const os = require('node:os');
 const path = require('node:path');
 const { Connection, Tab, sleep } = require('./cdp');
 const { writeJson } = require('./store');
 const { emptyCache } = require('./cache');
 
-// Windows only for now. Chrome is preferred; Edge is used when Chrome is
-// not installed.
+// Where the two browsers are installed on each system Emanate has a build
+// for. Chrome is preferred; Edge is used when Chrome is not there. Only the
+// program is looked for: never a profile.
 const CHANNEL_PATHS = {
-  chrome: [
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-    process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Google', 'Chrome', 'Application', 'chrome.exe') : null,
-  ],
-  msedge: [
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-  ],
+  win32: {
+    chrome: [
+      'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+      'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+      process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Google', 'Chrome', 'Application', 'chrome.exe') : null,
+    ],
+    msedge: [
+      'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+      'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    ],
+  },
+  darwin: {
+    chrome: ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', path.join(os.homedir(), 'Applications', 'Google Chrome.app', 'Contents', 'MacOS', 'Google Chrome')],
+    msedge: ['/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', path.join(os.homedir(), 'Applications', 'Microsoft Edge.app', 'Contents', 'MacOS', 'Microsoft Edge')],
+  },
+  linux: {
+    chrome: ['/opt/google/chrome/chrome', '/usr/bin/google-chrome-stable', '/usr/bin/google-chrome'],
+    msedge: ['/opt/microsoft/msedge/msedge', '/usr/bin/microsoft-edge-stable', '/usr/bin/microsoft-edge'],
+  },
 };
+const INSTALLED = CHANNEL_PATHS[process.platform] || {};
 
 // Keeps a page counting as on screen even when another window is later put
 // on top of it, so it keeps loading and laying out as if someone were
 // reading. For Edge, the same switch also stops it signing the persona
-// profile into the Microsoft account signed in to Windows.
-const FEATURE_SWITCHES = { chrome: ['CalculateNativeWinOcclusion'], msedge: ['CalculateNativeWinOcclusion', 'msImplicitSignin'] };
+// profile into the Microsoft account signed in to Windows. Both are features
+// of the browser on Windows; on the other systems nothing is switched off.
+const FEATURE_SWITCHES = {
+  win32: { chrome: ['CalculateNativeWinOcclusion'], msedge: ['CalculateNativeWinOcclusion', 'msImplicitSignin'] },
+};
 
 // Public resolvers that answer over HTTPS. Chosen per persona profile as the
 // browser's own "Use secure DNS" setting, so that one browser, and nothing
@@ -82,9 +98,9 @@ function applyResolver(profileDir, resolver) {
 
 // Returns { channel, executablePath } for the browser to use, or null.
 function findInstalledChannel(preferred = 'auto') {
-  const order = preferred === 'auto' || !CHANNEL_PATHS[preferred] ? ['chrome', 'msedge'] : [preferred];
+  const order = preferred === 'auto' || !INSTALLED[preferred] ? Object.keys(INSTALLED) : [preferred];
   for (const channel of order) {
-    const executablePath = CHANNEL_PATHS[channel].find((file) => file && fs.existsSync(file));
+    const executablePath = (INSTALLED[channel] || []).find((file) => file && fs.existsSync(file));
     if (executablePath) return { channel, executablePath };
   }
   return null;
@@ -108,7 +124,7 @@ function freePort() {
 
 // The switches the browser is started with, all of them.
 function launchSwitches({ profileDir, port, channel, windowMode = 'normal', extraArgs = [], features }) {
-  features = features || FEATURE_SWITCHES[channel];
+  features = features || (FEATURE_SWITCHES[process.platform] || {})[channel] || [];
   const switches = [
     `--user-data-dir=${profileDir}`,
     `--remote-debugging-port=${port}`,

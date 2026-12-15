@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+const dns = require('node:dns').promises;
 const { startFixture, HOST_ARGS } = require('../test/fixture-server');
 const { launchPersonaBrowser, profileDirFor } = require('../src/engine/browser');
 const { layout } = require('../src/engine/store');
@@ -18,11 +18,21 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // One host a DNS filter that blocks advertising answers "nowhere" for.
 const BLOCKED = 'https://sb.scorecardresearch.com/beacon.js';
 
-// What this machine's own resolver says, asked directly the way any program would.
-function systemAnswerFor(host) {
-  const script = `try { ((Resolve-DnsName -Name '${host}' -Type A -DnsOnly -NoHostsFile -QuickTimeout -ErrorAction Stop | Where-Object { $_.Type -eq 'A' } | ForEach-Object { $_.IPAddress }) -join ',') } catch { 'no-answer' }`;
-  return execFileSync('powershell', ['-NoProfile', '-Command', script], { encoding: 'utf8' }).trim();
+// What this machine's own resolver says, asked directly the way any program
+// would: the network's own servers, not a browser's secure-DNS setting and
+// not the hosts file.
+async function systemAnswerFor(host) {
+  try {
+    return (await dns.resolve4(host)).join(',');
+  } catch {
+    return 'no-answer';
+  }
 }
+
+// How a "nowhere" answer shows itself in a browser. Windows refuses the
+// address. Linux and macOS take 0.0.0.0 for this machine itself, where
+// nothing is listening on that port, so the connection is refused.
+const blockedByTheFilter = (result) => result === 'net::ERR_ADDRESS_INVALID' || (process.platform !== 'win32' && result === 'net::ERR_CONNECTION_REFUSED');
 
 test('with a public resolver chosen, a persona browser reaches what this network\'s DNS blocks, and nothing else changes', { timeout: 180000 }, async (t) => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'emanate-live-resolver-'));
@@ -32,7 +42,7 @@ test('with a public resolver chosen, a persona browser reaches what this network
     await sleep(500);
     fs.rmSync(dataDir, { recursive: true, force: true });
   });
-  const before = systemAnswerFor(new URL(BLOCKED).hostname);
+  const before = await systemAnswerFor(new URL(BLOCKED).hostname);
   if (before !== '0.0.0.0') {
     t.diagnostic(`this machine's resolver answers "${before}" for the host, so there is no filter here to sidestep; the rest of the test is not meaningful on this network and is skipped.`);
     t.skip('no DNS filter on this network right now');
@@ -56,7 +66,7 @@ test('with a public resolver chosen, a persona browser reaches what this network
   // As it is: the network's DNS, and so the filter.
   const plain = await read({});
   assert.equal(plain.local, 200, 'the stand-in site loads');
-  if (plain.blocked !== 'net::ERR_ADDRESS_INVALID') {
+  if (!blockedByTheFilter(plain.blocked)) {
     // Seen on 2026-12-08, twice, for a few minutes at a time: a browser with nothing set reaches the
     // host while this machine's own resolver still answers "nowhere" for it. Not this feature's doing,
     // and not something a test can rely on either way, so the test says so and stands down.
@@ -75,11 +85,11 @@ test('with a public resolver chosen, a persona browser reaches what this network
 
   // Turned off again: back to the network's DNS at once.
   const again = await read({});
-  assert.equal(again.blocked, 'net::ERR_ADDRESS_INVALID');
+  assert.equal(blockedByTheFilter(again.blocked), true);
   assert.equal('dns_over_https' in JSON.parse(fs.readFileSync(path.join(again.profileDir, 'Local State'), 'utf8')), false);
 
   // Nothing else on the machine was changed: this machine's own resolver still says "nowhere".
-  assert.equal(systemAnswerFor(new URL(BLOCKED).hostname), '0.0.0.0');
+  assert.equal(await systemAnswerFor(new URL(BLOCKED).hostname), '0.0.0.0');
   // ...and nothing was written outside Emanate's profile folders.
   assert.deepEqual(fs.readdirSync(dataDir).sort(), ['profiles']);
 });

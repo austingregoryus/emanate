@@ -12,6 +12,7 @@
   "homepage": "https://github.com/AustinGregoryUS/emanate#readme",
   "bugs": "https://github.com/AustinGregoryUS/emanate/issues",
   "main": "src/desktop/main.js",
+  "desktopName": "emanate.desktop",
   "scripts": {
     "start": "electron .",
     "setup-electron": "node tools/setup-electron.js",
@@ -23,7 +24,10 @@
     "probe": "node src/engine/cli.js probe",
     "price": "node src/engine/cli.js price",
     "self-audit": "node tools/self-audit.js",
-    "dist": "electron-builder --win --publish never"
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
   },
   "build": {
     "appId": "io.github.emanate",
@@ -67,6 +71,30 @@
       "allowToChangeInstallationDirectory": true,
       "createStartMenuShortcut": true,
       "createDesktopShortcut": true
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.utilities",
+      "artifactName": "Emanate-${version}-${arch}.${ext}",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "artifactName": "Emanate-${version}-${arch}.${ext}",
+      "target": [
+        "AppImage"
+      ]
     }
   },
   "dependencies": {

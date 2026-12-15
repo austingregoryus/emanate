@@ -15,8 +15,12 @@ concurrency:
 jobs:
   offline:
     name: Offline tests
-    runs-on: windows-latest
-    timeout-minutes: 15
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,4 +28,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
+      # Linux runners have no screen of their own: the real browser the tests open needs a display.
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgtk-3-0 libnss3 libgbm1
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a npm test
+      - if: runner.os != 'Linux'
+        run: npm test

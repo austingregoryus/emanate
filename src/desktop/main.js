@@ -155,12 +155,21 @@ function start() {
     }, 250);
   }
 
+  // The tray icon. macOS is given the plain black picture, which it recolours
+  // for a light menu bar or a dark one; the other systems, the coloured one.
+  function trayImage(on) {
+    const mac = process.platform === 'darwin';
+    const image = nativeImage.createFromPath(path.join(TRAY_DIR, `${on ? 'on' : 'off'}${mac ? 'Template' : ''}.png`));
+    if (mac) image.setTemplateImage(true);
+    return image;
+  }
+
   function updateTray() {
     if (!tray) return;
     const settings = runtime.settings.get();
     const status = scheduler.status();
     const on = settings.background.enabled;
-    tray.setImage(nativeImage.createFromPath(path.join(TRAY_DIR, on ? 'on.png' : 'off.png')));
+    tray.setImage(trayImage(on));
     let note = `Emanate — background mode ${on ? 'on' : 'off'}`;
     if (status.state === 'running') note += ` — reading as ${nameOf(status.running.personaId)}`;
     else if (status.state === 'scheduled') note += ` — next session at ${new Date(status.scheduledFor).toLocaleTimeString()}`;
@@ -190,6 +199,18 @@ function start() {
   function createWindow() {
     const saved = readJson(path.join(dataDir, 'window.json'), {});
     const bounds = Number.isInteger(saved.width) ? saved : {};
+    // The bar along the top is the page's own on Windows and macOS. Windows
+    // draws its window buttons in the right corner, where the page leaves
+    // them room; macOS draws its three at the left, where the sidebar's
+    // first row makes room for them. Linux desktops differ too much in
+    // whether they can draw buttons over a page, so there the system's own
+    // bar is kept.
+    const topBar =
+      process.platform === 'win32'
+        ? { titleBarStyle: 'hidden', titleBarOverlay: { color: '#141317', symbolColor: '#9a97a3', height: 48 } }
+        : process.platform === 'darwin'
+          ? { titleBarStyle: 'hidden', trafficLightPosition: { x: 12, y: 18 } }
+          : {};
     window = new BrowserWindow({
       width: bounds.width || 1120,
       height: bounds.height || 740,
@@ -201,8 +222,7 @@ function start() {
       title: 'Emanate',
       backgroundColor: '#141317',
       autoHideMenuBar: true,
-      titleBarStyle: 'hidden',
-      titleBarOverlay: { color: '#141317', symbolColor: '#9a97a3', height: 48 },
+      ...topBar,
       webPreferences: {
         preload: path.join(__dirname, 'preload.js'),
         nodeIntegration: false,
@@ -253,7 +273,11 @@ function start() {
       }
     });
     window.loadFile(path.join(UI_DIR, 'index.html'), { hash: CAPTURE_ROUTE });
-    window.removeMenu();
+    if (process.platform === 'darwin') {
+      // macOS takes its shortcuts from the menu bar: without an Edit menu,
+      // nothing can be copied or pasted into the settings.
+      Menu.setApplicationMenu(Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }]));
+    } else window.removeMenu();
 
     // Only the app's own page is ever shown here.
     window.webContents.setWindowOpenHandler(() => {
@@ -555,7 +579,7 @@ function start() {
     });
     installHandlers();
     createWindow();
-    tray = new Tray(nativeImage.createFromPath(path.join(TRAY_DIR, runtime.settings.get().background.enabled ? 'on.png' : 'off.png')));
+    tray = new Tray(trayImage(runtime.settings.get().background.enabled));
     tray.on('click', showWindow);
     updateTray();
     scheduler.start({ idleMs: 15000, runningMs: 3000 });

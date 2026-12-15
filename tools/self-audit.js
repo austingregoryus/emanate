@@ -1,20 +1,23 @@
 'use strict';
 // The app, watched from outside. Starts the packaged app (dist\win-unpacked\
-// Emanate.exe by default) with a throwaway data folder, and records two
-// independent pictures of what it did on the network:
+// Emanate.exe by default on Windows, dist/linux-unpacked/emanate on Linux)
+// with a throwaway data folder, and records two independent pictures of what
+// it did on the network:
 //
 //   1. Chromium's own network log of the app process (--log-net-log): every
 //      request the app itself made, every name it looked up, every socket it
 //      opened, and whether each request actually left the machine.
 //   2. The operating system's connection tables, read from another process
-//      every 200 ms (tools/netwatch.ps1): every TCP connection and UDP
-//      endpoint owned by the app or by a browser it started.
+//      every 200 ms (tools/netwatch.ps1 on Windows, tools/netwatch.js on
+//      Linux): every TCP connection and UDP endpoint owned by the app or by
+//      a browser it started.
 //
 // It sits idle for a while, then runs one real session from the app's own
 // window (which opens the real browser and reads real sites), then quits.
 // What is expected: the app's own process talks to nothing but this machine
 // (the browsers it starts, over loopback), and the browser alone talks to the
-// internet.
+// internet. On macOS there is no watcher for the second picture yet, so
+// nothing is run there: half an audit is not one.
 //
 //   node tools/self-audit.js [--exe <path>] [--idle 20] [--no-session]
 
@@ -24,9 +27,17 @@ const path = require('node:path');
 const { spawn, execFileSync } = require('node:child_process');
 const { Tab, sleep } = require('../src/engine/cdp');
 const { freePort } = require('../src/engine/browser');
+const { familyOf } = require('./netwatch');
 
 const ROOT = path.join(__dirname, '..');
 const WATCH = path.join(__dirname, 'netwatch.ps1');
+const WATCH_LINUX = path.join(__dirname, 'netwatch.js');
+// The packaged app, where each system's build leaves it.
+const PACKAGED = {
+  win32: path.join('win-unpacked', 'Emanate.exe'),
+  darwin: path.join('mac-unpacked', 'Emanate.app', 'Contents', 'MacOS', 'Emanate'),
+  linux: path.join('linux-unpacked', 'emanate'),
+};
 
 function parseArgs(argv) {
   const out = { exe: null, idle: 20, session: true };
@@ -169,7 +180,11 @@ function groupSockets(lines) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const exe = args.exe || path.join(ROOT, 'dist', 'win-unpacked', 'Emanate.exe');
+  if (!PACKAGED[process.platform]) {
+    console.error('This audit has a watcher for the app from outside on Windows and Linux only.');
+    return 2;
+  }
+  const exe = args.exe || path.join(ROOT, 'dist', PACKAGED[process.platform]);
   if (!fs.existsSync(exe)) {
     console.error(`The packaged app is not there: ${exe}\nBuild it first with: npm run dist   (or name one with --exe <path>)`);
     return 2;
@@ -187,7 +202,10 @@ async function main() {
   console.log(`  app:  ${exe}`);
   console.log(`  data: ${dataDir}`);
 
-  const watcher = spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', WATCH, '-CommandLineMatch', marker, '-Seconds', '900', '-IntervalMs', '200'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const watcher =
+    process.platform === 'win32'
+      ? spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', WATCH, '-CommandLineMatch', marker, '-Seconds', '900', '-IntervalMs', '200'], { stdio: ['ignore', 'pipe', 'pipe'] })
+      : spawn(process.execPath, [WATCH_LINUX, '--match', marker, '--seconds', '900', '--interval-ms', '200'], { stdio: ['ignore', 'pipe', 'pipe'] });
   let watchText = '';
   watcher.stdout.on('data', (chunk) => (watchText += chunk.toString('utf8')));
   watcher.stderr.on('data', () => {});
@@ -244,10 +262,21 @@ async function main() {
     if (tab) tab.close();
     if (app.exitCode === null) {
       // Only the tree that was started here, by its own process id.
-      try {
-        execFileSync('taskkill', ['/PID', String(app.pid), '/T', '/F'], { stdio: 'ignore' });
-      } catch {
-        /* already gone */
+      if (process.platform === 'win32') {
+        try {
+          execFileSync('taskkill', ['/PID', String(app.pid), '/T', '/F'], { stdio: 'ignore' });
+        } catch {
+          /* already gone */
+        }
+      } else {
+        // The app and everything it started, from the process table's own parent links.
+        for (const pid of [...familyOf(app.pid).keys()].reverse()) {
+          try {
+            process.kill(pid, 'SIGKILL');
+          } catch {
+            /* already gone */
+          }
+        }
       }
     }
     await sleep(1500);

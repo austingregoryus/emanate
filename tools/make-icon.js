@@ -3,7 +3,8 @@
 // out of a point of light), the same drawing larger as the logo on the
 // project's page, and the small tray icons, one for background mode off and
 // one for on. No image tools are needed: the pictures are worked out here,
-// pixel by pixel, and written as PNG files, plus an ICO for Windows.
+// pixel by pixel, and written as PNG files, plus an ICO for Windows. The tray
+// pictures come in two forms: coloured, and plain black for the macOS menu bar.
 //   node tools/make-icon.js
 
 const fs = require('node:fs');
@@ -125,6 +126,21 @@ function crc32(buffer) {
   return (crc ^ 0xffffffff) >>> 0;
 }
 
+// The same glyph for the macOS menu bar, which recolours a plain black
+// picture to suit a light bar or a dark one. Background mode off is the same
+// rings, fainter.
+function trayTemplate(size, lit) {
+  const s = size / 16;
+  const cx = 5 * s;
+  const cy = 10.5 * s;
+  const shape = [[1.7 * s, 0], [4.3 * s, 1.3 * s], [7.3 * s, 1.1 * s]];
+  return (x, y) => {
+    const r = Math.hypot(x - cx, y - cy);
+    const ink = shape.some(([ring, width]) => Math.abs(r - ring) <= width / 2);
+    return ink ? [0, 0, 0, lit ? 1 : 0.42] : [0, 0, 0, 0];
+  };
+}
+
 function png(width, height, rgba) {
   const stride = width * 4 + 1;
   const raw = Buffer.alloc(stride * height);
@@ -172,10 +188,14 @@ function write(file, data) {
 }
 
 console.log('Drawing the icons');
-write(path.join(BUILD, 'icon.png'), png(256, 256, render(256, appIcon(256))));
+write(path.join(BUILD, 'icon.png'), png(1024, 1024, render(1024, appIcon(1024)))); // the size macOS asks for; Linux uses the same picture
 write(path.join(BUILD, 'icon.ico'), ico([16, 24, 32, 48, 64, 128, 256], appIcon));
 write(path.join(DOCS, 'logo.png'), png(512, 512, render(512, appIcon(512)))); // the logo on the project's page
+// The ending of the name of a picture with four times the pixels, for screens that draw two to a pixel step.
+const TWICE = '@2x';
 for (const [name, lit] of [['off', false], ['on', true]]) {
-  write(path.join(TRAY, `${name}.png`), png(16, 16, render(16, trayIcon(16, lit))));
-  write(path.join(TRAY, `${name}@2x.png`), png(32, 32, render(32, trayIcon(32, lit))));
+  for (const [ending, draw] of [['', trayIcon], ['Template', trayTemplate]]) {
+    write(path.join(TRAY, `${name}${ending}.png`), png(16, 16, render(16, draw(16, lit))));
+    write(path.join(TRAY, `${name}${ending}${TWICE}.png`), png(32, 32, render(32, draw(32, lit))));
+  }
 }

@@ -6,7 +6,26 @@ const fs = require('node:fs');
 const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const { ARTICLES, OTHER_SITES } = require('./fixture-server');
+
+// A line of the process list that is Chrome or Edge: the program is the first word, and on macOS it is a path with spaces in it.
+const IS_BROWSER = /^(?:\S*\/)?(?:chrome|google-chrome(?:-stable)?|msedge|microsoft-edge(?:-stable)?)(?:\s|$)|\/(?:Google Chrome|Microsoft Edge)\.app\/Contents\/MacOS\/\S+(?:\s|$)/;
+
+// The command lines of every Chrome and Edge process running now, whoever
+// started it. Windows is asked through its own process list, the other
+// systems through ps. Null when the list could not be read.
+function browserCommandLines() {
+  try {
+    if (process.platform === 'win32') {
+      const script = "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe' OR Name='msedge.exe'\" | Select-Object -ExpandProperty CommandLine";
+      return execFileSync('powershell', ['-NoProfile', '-Command', script], { encoding: 'utf8' }).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    }
+    return execFileSync('ps', ['-axo', 'args='], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').map((line) => line.trim()).filter((line) => IS_BROWSER.test(line));
+  } catch {
+    return null;
+  }
+}
 
 // A fresh empty folder, removed again when the test ends.
 function tmpDir(t) {
@@ -119,4 +138,4 @@ async function startStandInAi({ models = [{ id: 'stand-in', name: 'Stand-in Mode
   };
 }
 
-module.exports = { tmpDir, writeJson, fixtureCatalog, shuffle, startStandInAi };
+module.exports = { tmpDir, writeJson, fixtureCatalog, shuffle, startStandInAi, browserCommandLines };

@@ -13,6 +13,8 @@ npm run test:live        # real browsers; about eight minutes; run it on its own
 
 The offline suite runs on a fake clock and on a stand-in site served over https on the machine running it. The live suite opens real browser windows. A new test goes wherever it can stay offline, and in `live/` only if it needs a real browser.
 
+Both suites run on Windows and on Linux, and are written to run on macOS as well. Linux without a screen of its own needs one for the browser the tests open: `xvfb-run -a npm test`. A test that only holds on one system (what a refused address looks like there, say) says so in its code and in a comment.
+
 ## What must hold
 
 These are not preferences. Each is checked by a test in `test/policy.test.js` or `test/release.test.js`, which read the source itself, and a change that breaks one is not taken:
@@ -20,6 +22,7 @@ These are not preferences. Each is checked by a test in `test/policy.test.js` or
 - The promises listed in the README under "What Emanate never does".
 - Only the app's own page, in the app's own window, may ask the app for anything; the page is given a fixed, small set of functions and nothing else.
 - The window loads nothing from the network and runs no inline code.
+- The app's own process opens nothing off the machine, the engine behind the window included: the spell checker's dictionary is looked for on the machine and never fetched.
 - The browser a session starts is the one installed on the machine, started undisguised, and the code that starts it never names the browser profile you really use.
 - That code has no way to write or delete a file of its own. The one file written inside a persona's profile is the resolver choice, and the one thing taken out of one is its cache.
 - The window and the command line share one rule for choosing the next persona and one set of limits for the effect check, rather than each keeping a copy.
@@ -32,6 +35,7 @@ A new rule needs its own test, in the same files.
 - `'use strict'`, `require`, two spaces, single quotes, semicolons.
 - A comment at the top of each file says what it is for. A comment above a function says why it is there, not what the next lines obviously do.
 - `src/engine/` imports nothing from Electron, so that the same code runs from the command line and in the tests.
+- A question put to the system (which browser is installed, how long the keyboard has been quiet, which processes are running) is asked per system, in one place: `src/engine/browser.js`, `src/engine/idle.js`, `test/helpers.js`. Nothing else checks `process.platform` for them.
 - The window's page is one HTML file, one CSS file, one JS file and one bundled font.
 - No new dependency without a discussion first. Every one is something that runs on the machines of people who trust the app.
 
@@ -54,7 +58,7 @@ The screenshots in `docs/screenshots/` show the real window filled with **made-u
 
 Before a picture goes in, look at it for:
 
-- a Windows user name anywhere in a path;
+- a user name anywhere in a path, on any system;
 - the name of a machine, or the address of a server on someone's network;
 - the name of a model in use there;
 - real dates and times of someone's own activity;

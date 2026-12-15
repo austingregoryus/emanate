@@ -20,7 +20,7 @@
 //   node src/engine/cli.js price                      one price-check scan
 //   node src/engine/cli.js doctor                      check that everything needed is there
 //
-// --data <folder> keeps everything in that folder instead of %APPDATA%\Emanate.
+// --data <folder> keeps everything in that folder instead of Emanate's own data folder.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -55,7 +55,7 @@ const HELP = `Emanate, from the command line
   price [--json]                one price-check scan now
   doctor                        check that everything Emanate needs is there
 
-Options: --data <folder>  keep everything in that folder instead of %APPDATA%\\Emanate
+Options: --data <folder>  keep everything in that folder instead of Emanate's own data folder
          --json          machine-readable output where it makes sense`;
 
 const out = (line = '') => process.stdout.write(`${line}\n`);
@@ -395,7 +395,9 @@ const commands = {
     }
     say(free === null || free > 1024 ** 3, `data folder: ${dataDir}${free !== null ? ` (${(free / 1024 ** 3).toFixed(1)} GB free)` : ''}`);
     const idle = await createIdleProbe()();
-    say(idle !== null, `idle time can be read (the keyboard and mouse have been quiet for ${idle === null ? '?' : `${idle} second(s)`})`);
+    // Linux is asked several ways (see idle.js), and a machine with no desktop session answers none of them.
+    const how = process.platform === 'linux' ? '; a desktop session answers through its portal, or with xprintidle installed' : '';
+    say(idle !== null, `idle time can be read (the keyboard and mouse have been quiet for ${idle === null ? `?${how}` : `${idle} second(s)`})`);
     out(`info  background mode: ${runtime.settings.get().background.enabled ? 'on' : 'off (nothing browses on its own)'}`);
     const resolver = runtime.settings.get().browser.resolver;
     out(`info  names: ${resolver === 'system' ? "the personas use this network's DNS" : `the personas look names up through ${(RESOLVERS[resolver] || {}).name || resolver}, so advertising reaches them (and nothing else)`}`);

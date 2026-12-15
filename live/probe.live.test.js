@@ -12,7 +12,7 @@ const path = require('node:path');
 const { startFixture, HOST_ARGS, AD_ENTRIES } = require('../test/fixture-server');
 const { fixtureCatalog, writeJson, tmpDir } = require('../test/helpers');
 const { launchPersonaBrowser } = require('../src/engine/browser');
-const { layout, readLines } = require('../src/engine/store');
+const { layout, readLines, localDay } = require('../src/engine/store');
 const { indexAdtech } = require('../src/engine/trackers');
 const { observePage } = require('../src/engine/probe');
 const { createRuntime } = require('../src/engine/runtime');
@@ -63,7 +63,8 @@ test('a whole run of the effect check reads the same page with a clean profile a
   assert.equal(summary.treatmentObservations, 1);
   assert.equal(summary.advertsThisRun, 10, 'the same five adverts for each side');
   assert.equal(summary.seeded, 1, 'the persona read one of its own sites first');
-  assert.equal(runtime.probeRunsOn(summary.at.slice(0, 10)), 1);
+  // Runs are counted by local day, so the run is looked for on its own local day: late in the evening that is not the date its time starts with.
+  assert.equal(runtime.probeRunsOn(localDay(new Date(summary.at))), 1);
   assert.equal(runtime.isBusy(), false, 'nothing is left running');
 
   const baker = summary.perPersona.find((p) => p.personaId === 'fixture-baker');
@@ -89,5 +90,5 @@ test('a whole run of the effect check reads the same page with a clean profile a
   // A second run on the same day adds to the count, run by run.
   const second = await runtime.runEffectProbe();
   assert.equal(second.perPersona.find((p) => p.personaId === 'fixture-baker').nTreatment, 10);
-  assert.equal(runtime.probeRunsOn(second.at.slice(0, 10)), 2);
+  assert.equal(runtime.probeRunsOn(localDay(new Date(second.at))), 2);
 });

@@ -11,10 +11,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { spawn, execFileSync } = require('node:child_process');
+const { spawn } = require('node:child_process');
 const electron = require('electron');
 const { Tab, sleep } = require('../src/engine/cdp');
 const { freePort } = require('../src/engine/browser');
+const { browserCommandLines } = require('../test/helpers');
 
 const ROOT = path.join(__dirname, '..');
 const EXE = typeof electron === 'string' ? electron : path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
@@ -35,12 +36,8 @@ const until = async (what, ms, probe) => {
 
 // Browsers started for profiles in this test's data folder, and no others.
 function browsersLeftAt(dataDir) {
-  const script = `Get-CimInstance Win32_Process -Filter "Name='chrome.exe' OR Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${dataDir.replace(/'/g, "''")}*' } | Measure-Object | Select-Object -ExpandProperty Count`;
-  try {
-    return Number(execFileSync('powershell', ['-NoProfile', '-Command', script], { encoding: 'utf8' }).trim()) || 0;
-  } catch {
-    return -1;
-  }
+  const lines = browserCommandLines();
+  return lines ? lines.filter((line) => line.includes(dataDir)).length : -1;
 }
 
 test('the app opens, listens only to its own page, and runs a session from the window', { timeout: 480000, skip: !fs.existsSync(EXE) && 'Electron is not in place; run: npm run setup-electron' }, async () => {

@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ff8f5e"></a>
-  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-8d8a95">
+  <img alt="Windows 10 and 11; Linux and macOS from the source" src="https://img.shields.io/badge/Windows-10%20%7C%2011-8d8a95"> <img alt="Linux and macOS: build from the source" src="https://img.shields.io/badge/Linux%20%C2%B7%20macOS-from%20the%20source-8d8a95">
   <img alt="No account, no server, no telemetry" src="https://img.shields.io/badge/no%20account%20%C2%B7%20no%20server%20%C2%B7%20no%20telemetry-edebe6">
   <a href="docs/FINDINGS.md"><img alt="Findings so far" src="https://img.shields.io/badge/findings-8ad6bf"></a>
 </p>
@@ -25,7 +25,7 @@ It is noise, not a mask. Nothing about you is hidden: your address, your machine
 
 Whether that makes the picture any *less accurate* is the fair question, and the app carries its own measurement of what it can see. In short: after five days, the personas' browser profiles were being treated as the people they pretend to be, beyond doubt for 8 of 34. Whether that reaches the profile attached to *you* is not something the app can measure. The details, with everything that is still unknown, are in [Findings so far](docs/FINDINGS.md).
 
-Emanate is a window and a tray icon for one Windows PC. It has no account, no server, no telemetry and no auto-updater. It is at 0.1.1, and a one-person project: read the findings before deciding what to expect from it.
+Emanate is a window and a tray icon for one PC. It is made for Windows first, and the same source builds for Linux and macOS. It has no account, no server, no telemetry and no auto-updater. It is at 0.1.1, and a one-person project: read the findings before deciding what to expect from it.
 
 ## Contents
 
@@ -156,6 +156,13 @@ npm start
 
 With npm's default settings, `npm install` alone puts Electron in place. `npm run setup-electron` is for machines where install scripts are switched off: it takes Electron's official download from its cache, or from Electron's own release page, and checks it against the checksum shipped inside the package.
 
+### Linux and macOS
+
+The same source builds for both, with Google Chrome or Microsoft Edge installed. Neither has a ready-made build on the releases page yet.
+
+- **Linux:** `npm run dist` writes one file, `Emanate-<version>-<processor>.AppImage`, into `dist/`. It runs without being installed. On Ubuntu it wants `libfuse2` first (`sudo apt install libfuse2`; `libfuse2t64` on 24.04), or it can be started with `--appimage-extract-and-run` instead. Background mode from the command line needs the system's idle time, which a desktop session answers, or `xprintidle` where it is installed.
+- **macOS:** `npm run dist` on a Mac writes two disk images into `dist/`, one for Intel and one for Apple Silicon. Neither is signed with a developer certificate: each is signed on the spot, with no identity behind it, so the app holds together but macOS does not know who made it. A build made on the Mac itself runs as it is; one downloaded from elsewhere is stopped the first time, until it is allowed under System Settings → Privacy & Security → Open Anyway.
+
 ### First run
 
 1. **Run one session now** on the Overview page opens a browser and reads as one persona, once. Watch what it does.
@@ -172,9 +179,9 @@ You do **not** have to open your network to advertising:
 2. Choose a public DNS-over-HTTPS resolver for the personas' browsers:
    - **Quad9** — blocks known malicious domains, lets advertising through.
    - **Cloudflare** or **Google** — block nothing.
-3. Emanate writes the browser's own secure-DNS setting into **its persona profiles only** (`profiles\<id>\Local State` in the data folder).
+3. Emanate writes the browser's own secure-DNS setting into **its persona profiles only** (`profiles/<id>/Local State` in the data folder).
 
-Your own browser, Windows, and every other device on your network stay filtered exactly as before.
+Your own browser, your system, and every other device on your network stay filtered exactly as before.
 
 ## Your own AI
 
@@ -339,13 +346,14 @@ Opens **15 pages** — Google Flights (ORD to LAX), Kayak Flights (ORD to LAX), 
 
 - **No network traffic from the app itself.** The window is locked to its own files with `connect-src 'none'`, a direct proxy, a denied window-open handler, and a request filter that cancels anything not local. Every IPC handler checks that the sender is the app's own page.
 - **One optional exception, by your hand.** If you enter a model server under Settings, the app process (never the window) makes requests to that one address, and only when you press Check or write a persona. No address is shipped or assumed.
-- **Self-audit (`npm run self-audit`).** Runs the packaged `Emanate.exe` under Chromium's network log and an operating-system socket watcher (`tools/netwatch.ps1`). As it comes, with no server set, `Emanate.exe` sends no HTTP request and opens no socket off the machine; only the browser it launches talks to the internet.
+- **Self-audit (`npm run self-audit`).** Runs the packaged app (`Emanate.exe` on Windows, `emanate` on Linux) under Chromium's network log and an operating-system socket watcher (`tools/netwatch.ps1` on Windows, `tools/netwatch.js` on Linux). As it comes, with no server set, the app sends no HTTP request and opens no socket off the machine; only the browser it launches talks to the internet. That browser is the real Chrome or Edge and does what it does for anyone: it talks to Google's or Microsoft's own servers, and, on a network with cast-capable devices, it looks for them and connects to them, as Chrome does whenever anyone opens it.
 - **Local debugging port.** While a session or a check is running, Chrome or Edge is launched with `--remote-debugging-port=<random>`, bound to `127.0.0.1`, so that Emanate can drive the real browser without modifying it. The port closes when the browser exits.
 - **What is in the repository is checked too.** `npm test` fails on a tracked file that holds a key, a token, a home-network address, or a user name in a path.
 
 ## Known limits
 
-- **Windows only** (x64), with Google Chrome or Microsoft Edge.
+- **Made for Windows first** (10 or 11, x64), which is the only system with a ready-made build. The Linux build has been run through both test suites, built and audited on Ubuntu, under WSL rather than on a desktop of its own: whether a desktop session reports the idle time that background mode waits for, and how its tray shows the icon, could not be seen from there. The Mac build has not been run on a Mac yet. All three need Google Chrome or Microsoft Edge.
+- **A desktop without a tray has no Emanate icon in it.** With background mode on, closing the window leaves Emanate running; start it again and the window comes back.
 - **Every persona takes disk space:** about 200 MB for the browser's own files in its profile, whoever switches it on.
 - **Sites change over time.** Pages that add a bot check, or start asking for a sign-in, are set aside after three strikes. You can put one back, or remove it, on the Personas page.
 - **First-script window size.** For an instant after a navigation, a page's earliest inline script may see `outerWidth === 0` before layout settles.
@@ -366,16 +374,16 @@ src/ui/        the window's page: one HTML file, one CSS file, one JS file, one 
 data/          the catalog of personas, the list of advertising services, the checks' pages
 test/          offline tests and a stand-in site served over https
 live/          tests that open a real browser
-tools/         Electron setup, site vetting, the fingerprint check, the self-audit, the icons
+tools/         Electron setup, site vetting, the fingerprint check, the self-audit and its watchers, the icons
 docs/          screenshots, the logo, the findings
 ```
 
 ```bash
-npm test                  # 145 offline tests, on a fake clock and a stand-in site
+npm test                  # 152 offline tests, on a fake clock and a stand-in site
 npm run test:live         # 20 live tests: real Chrome, the stand-in site, the real app
 npm run fingerprint       # what a page can see about the browser Emanate launches
-npm run dist              # build the installer and the portable exe into dist/ (never publishes)
-npm run self-audit        # audit the packaged Emanate.exe: network log and socket watcher
+npm run dist              # build for the system it runs on, into dist/ (never publishes); a Mac build is made on a Mac
+npm run self-audit        # audit the packaged app: network log and socket watcher (Windows and Linux)
 ```
 
 The live suite opens real browser windows and the real app, so its files run one at a time (about eight minutes). Nearly all of it reads only the stand-in site on the machine running it. Two tests touch the internet, briefly: one real session run from the app window, and the resolver test looking up a single name through a public resolver.

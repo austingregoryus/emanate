@@ -205,6 +205,16 @@ a {
   gap: 8px;
   align-items: center;
 }
+/* Where the system draws its own window buttons: at the left on macOS, over
+   the sidebar's first row, and nowhere over the page on Linux, which keeps
+   the system's bar above it. */
+.mac .side-mark {
+  padding-left: 80px;
+}
+.mac .topbar,
+.linux .topbar {
+  padding-right: 32px;
+}
 
 /* ---------- Common pieces ---------- */
 

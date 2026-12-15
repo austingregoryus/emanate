@@ -13,6 +13,10 @@
   const switchCard = document.getElementById('switch-card');
   const toastBox = document.getElementById('toast');
   const versionLabel = document.getElementById('version');
+  // The system the window is on decides where the page keeps clear of the
+  // system's own window buttons (see the stylesheet).
+  const system = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform;
+  document.documentElement.classList.add(/^mac/i.test(system) ? 'mac' : /^linux/i.test(system) ? 'linux' : 'windows');
 
   const ui = { pack: 'everyday', expanded: new Set(), armed: false, aiModels: null, aiOthers: null, aiNote: '', removeArmed: null };
   let state = null;

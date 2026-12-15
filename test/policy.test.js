@@ -146,7 +146,10 @@ test('the browser a session starts is the installed one, undisguised', () => {
   for (const [, params] of engine.matchAll(/Page\.navigate', \{([^}]*)\}/g)) assert.ok(!/referrer/i.test(params), params);
   const switches = launchSwitches({ profileDir: 'X', port: 1, channel: 'chrome' });
   for (const allowed of ['--user-data-dir=X', '--remote-debugging-port=1', '--no-first-run', '--no-default-browser-check', '--window-size=1280,800']) assert.ok(switches.includes(allowed), allowed);
-  assert.equal(switches.filter((s) => s.startsWith('--')).length, 6, `only the switches Emanate needs: ${switches.join(' ')}`);
+  // On Windows one more: the browser features there that would let a window laid over the page stop it loading.
+  const windows = process.platform === 'win32';
+  assert.equal(switches.some((s) => s.startsWith('--disable-features=')), windows, `features are switched off on Windows alone: ${switches.join(' ')}`);
+  assert.equal(switches.filter((s) => s.startsWith('--')).length, windows ? 6 : 5, `only the switches Emanate needs: ${switches.join(' ')}`);
   // The real browser profile is never read or written: only the program is looked for there.
   const browser = read('src/engine/browser.js');
   assert.ok(browser.includes("'Google', 'Chrome', 'Application', 'chrome.exe'"));
