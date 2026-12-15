@@ -508,6 +508,13 @@ function start() {
   app.whenReady().then(async () => {
     // The window's own session: local files only, no permissions, a strict content policy.
     const ses = session.defaultSession;
+    // Chromium's own spell checker fetches its dictionary from Google's
+    // download servers the moment the first page is made, on Linux, whether
+    // or not anything is spell checked. Nothing here is, so the checker is
+    // switched off for the session and told to look for its dictionary in a
+    // folder of the app's own that holds none: nothing is fetched, then.
+    ses.setSpellCheckerEnabled(false);
+    ses.setSpellCheckerDictionaryDownloadURL(`${pathToFileURL(path.join(__dirname, 'no-dictionaries')).href}/`);
     ses.webRequest.onBeforeRequest((details, callback) => {
       const local = /^(file|data|devtools|chrome-extension):/.test(details.url) || details.url.startsWith('about:');
       if (!local) log(`the window asked for ${details.url.slice(0, 100)}; cancelled`);

@@ -104,6 +104,15 @@ test('the window is isolated: no Node, sandboxed, no new windows, no permissions
   assert.match(main, /if \(!isAppSender\(event, expected\)\) \{[\s\S]*?throw new Error\('refused'\)/);
 });
 
+test("the app's own process fetches nothing of the browser engine's: the spell checker's dictionary is looked for on this machine", () => {
+  // On Linux, Chromium fetched its dictionary from Google's download servers the moment the window's first page was made: with the checker off, and past the request filter above, which sees only what the page asks for. The audit on Linux showed it; the one on Windows never had, as Windows uses the system's own checker.
+  const main = read('src/desktop/main.js');
+  const told = main.indexOf('ses.setSpellCheckerDictionaryDownloadURL(`${pathToFileURL(');
+  assert.ok(told > 0, "the dictionary is looked for in a folder of the app's own");
+  assert.ok(main.indexOf('createWindow();', told) > told, 'and that is said before the first page is made');
+  assert.match(main, /ses\.setSpellCheckerEnabled\(false\)/);
+});
+
 test('the page loads nothing from anywhere and runs no inline code', () => {
   const files = list('src/ui');
   assert.ok(files.includes('src/ui/index.html'), 'the page is there');
