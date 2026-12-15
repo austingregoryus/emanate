@@ -368,22 +368,78 @@ class Tab extends EventEmitter {
     await this.connection.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: 0, deltaY });
   }
 
+  // Waits until the page has stopped moving. A wheel's scrolling goes on
+  // after the wheel itself has moved (the browser animates it), and while it
+  // does, where a link looks to be and where the browser finds a click can
+  // disagree. So the page is asked for its scroll position until it holds
+  // still; a page that never settles is given up on after `most` tries, and
+  // the link is then measured all the same (the look just before the click,
+  // below, is what guards it).
+  async settled({ most = 50, wait = sleep, gap = 40, still = 4 } = {}) {
+    let last;
+    let count = 0;
+    for (let tries = 0; tries < most; tries++) {
+      const where = await this.evaluate(() => window.scrollY).catch(() => null);
+      if (where === null) return; // the page cannot be asked any more
+      count = where === last ? count + 1 : 0;
+      if (count >= still) return;
+      last = where;
+      await wait(gap);
+    }
+  }
+
+  // Where the middle of the first link matching `selector` is, once the page
+  // has stopped moving and the link has been scrolled into view. Null when
+  // there is no such link, when it has no room on the page, or when the page
+  // changed on the way. `waiting` is passed on to settled().
+  async middleOfLink(selector, waiting) {
+    await this.settled(waiting);
+    try {
+      const { root } = await this.connection.send('DOM.getDocument', { depth: 0 });
+      const { nodeId } = await this.connection.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+      if (!nodeId) return null;
+      await this.connection.send('DOM.scrollIntoViewIfNeeded', { nodeId }).catch(() => {});
+      const { model } = await this.connection.send('DOM.getBoxModel', { nodeId });
+      const q = model.content; // four corners of the box, clockwise from top-left
+      const x = (q[0] + q[4]) / 2;
+      const y = (q[1] + q[5]) / 2;
+      return x > 0 && y > 0 ? { x, y } : null;
+    } catch {
+      return null;
+    }
+  }
+
   // Finds the first link whose href attribute is exactly `attr`, scrolls it
   // into view and clicks its centre. Returns false if there is no such link.
-  async clickLink(attr) {
-    const { root } = await this.connection.send('DOM.getDocument', { depth: 0 });
-    const { nodeId } = await this.connection.send('DOM.querySelector', { nodeId: root.nodeId, selector: `a[href=${JSON.stringify(attr)}]` });
-    if (!nodeId) return false;
-    await this.connection.send('DOM.scrollIntoViewIfNeeded', { nodeId }).catch(() => {});
-    const { model } = await this.connection.send('DOM.getBoxModel', { nodeId });
-    const q = model.content; // four corners of the box, clockwise from top-left
-    const x = (q[0] + q[4]) / 2;
-    const y = (q[1] + q[5]) / 2;
-    if (!(x > 0) || !(y > 0)) return false;
-    await this.connection.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
-    await this.connection.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
-    await this.connection.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
-    return true;
+  // A page that is still loading moves under the link between being measured
+  // and being clicked (an advert grows, a picture arrives), and a click meant
+  // for a safe link must never land on the one above it. So the point is
+  // looked at once more, just before the click: if the link meant is not
+  // there any more, it is measured again, and after three moves it is left
+  // alone. `waiting` is for the tests, which pass their own clock.
+  async clickLink(attr, waiting = {}) {
+    const selector = `a[href=${JSON.stringify(attr)}]`;
+    for (let tries = 0; tries < 3; tries++) {
+      const point = await this.middleOfLink(selector, waiting);
+      if (!point) return false;
+      const { x, y } = point;
+      const stillThere = await this.evaluate(
+        (px, py, href) => {
+          const found = document.elementFromPoint(px, py);
+          const link = found && found.closest ? found.closest('a') : null;
+          return Boolean(link) && link.getAttribute('href') === href;
+        },
+        Math.floor(x),
+        Math.floor(y),
+        attr,
+      ).catch(() => false);
+      if (!stillThere) continue;
+      await this.connection.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+      await this.connection.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+      await this.connection.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+      return true;
+    }
+    return false;
   }
 
   close() {
