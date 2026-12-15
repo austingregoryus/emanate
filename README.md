@@ -161,7 +161,7 @@ With npm's default settings, `npm install` alone puts Electron in place. `npm ru
 The same source builds for Linux, with Google Chrome or Microsoft Edge installed, and is set up to build for macOS too. Neither has a ready-made build on the releases page yet.
 
 - **Linux:** `npm run dist` writes one file, `Emanate-<version>-<processor>.AppImage`, into `dist/`. It runs without being installed. On Ubuntu it wants `libfuse2` first (`sudo apt install libfuse2`; `libfuse2t64` on 24.04), or it can be started with `--appimage-extract-and-run` instead. Background mode from the command line needs the system's idle time, which a desktop session answers, or `xprintidle` where it is installed.
-- **macOS: still to be done.** Nothing has run on a Mac yet. The build is set up for it: on a Mac, `npm run dist` is meant to write two disk images into `dist/`, one for Intel and one for Apple Silicon. Neither would be signed with a developer certificate: each is signed on the spot, with no identity behind it, so the app holds together but macOS does not know who made it. A build made on the Mac itself should run as it is; one downloaded from elsewhere is stopped the first time, until it is allowed under System Settings → Privacy & Security → Open Anyway.
+- **macOS: still to be done.** The tests pass on a Mac, but the app itself has not been built or run on one. The build is set up for it: on a Mac, `npm run dist` is meant to write two disk images into `dist/`, one for Intel and one for Apple Silicon. Neither would be signed with a developer certificate: each is signed on the spot, with no identity behind it, so the app holds together but macOS does not know who made it. A build made on the Mac itself should run as it is; one downloaded from elsewhere is stopped the first time, until it is allowed under System Settings → Privacy & Security → Open Anyway.
 
 ### First run
 
@@ -352,7 +352,7 @@ Opens **15 pages** — Google Flights (ORD to LAX), Kayak Flights (ORD to LAX), 
 
 ## Known limits
 
-- **Made for Windows first** (10 or 11, x64), which is the only system with a ready-made build. The Linux build has been run through both test suites, built and audited on Ubuntu, under WSL rather than on a desktop of its own: whether a desktop session reports the idle time that background mode waits for, and how its tray shows the icon, could not be seen from there. The Mac build is still to be done: nothing has run on a Mac yet. All three need Google Chrome or Microsoft Edge.
+- **Made for Windows first** (10 or 11, x64), which is the only system with a ready-made build. The Linux build has been run through both test suites, built and audited on Ubuntu, under WSL rather than on a desktop of its own: whether a desktop session reports the idle time that background mode waits for, and how its tray shows the icon, could not be seen from there. The Mac build is still to be done: its tests pass on a Mac, but the app has not been built or run on one. All three need Google Chrome or Microsoft Edge.
 - **A desktop without a tray has no Emanate icon in it.** With background mode on, closing the window leaves Emanate running; start it again and the window comes back.
 - **Every persona takes disk space:** about 200 MB for the browser's own files in its profile, whoever switches it on.
 - **Sites change over time.** Pages that add a bot check, or start asking for a sign-in, are set aside after three strikes. You can put one back, or remove it, on the Personas page.

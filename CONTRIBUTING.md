@@ -13,7 +13,7 @@ npm run test:live        # real browsers; about eight minutes; run it on its own
 
 The offline suite runs on a fake clock and on a stand-in site served over https on the machine running it. The live suite opens real browser windows. A new test goes wherever it can stay offline, and in `live/` only if it needs a real browser.
 
-Both suites run on Windows and on Linux, and are written to run on macOS as well. Linux without a screen of its own needs one for the browser the tests open: `xvfb-run -a npm test`. A test that only holds on one system (what a refused address looks like there, say) says so in its code and in a comment.
+The offline suite runs on all three systems (the CI runs it on each push); the live suite has been run on Windows and on Linux only. Linux without a screen of its own needs one for the browser the tests open: `xvfb-run -a npm test`. A test that only holds on one system (what a refused address looks like there, say) says so in its code and in a comment.
 
 ## What must hold
 
